@@ -1,0 +1,10 @@
+# mua-nx (2026-12-04): Katamari's entries taken out; this game's come from its own profiles.
+# katamari-nx: the localized native copies (tools/localize_native.py --list; banjo-nx's method, docs/enhancements.md
+# "Localized copies"). Written 2026-10-30 from the PC sampling profile of title, menus, intro and first gameplay
+# (out/pc_runs/renut4/pc_profile.log, all seven 60-s windows; shares are of every busy sample of every thread).
+# A line is "<address> [options] <what>". The first five carry the hand-written natives (hand.txt): their hooks.
+# The top 100 others of the profile (machine-optimised: localized copies, small callees inlined, direct dispatch).
+# Left out (the copy tool refuses them: an atomic compare-and-swap, state shared with other threads): 826A13D8,
+# 82210630, 826E9E38; the next ones of the profile take their places.
+# mua-nx (2026-12-06): the hand-written native of hand.txt keeps its own hook (a hand.txt function leaves the bulk list).
+825B9288 the scalar 4x4 matrix product (hand.txt)

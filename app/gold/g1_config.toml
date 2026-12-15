@@ -1,0 +1,45 @@
+# mua-nx gold track (2026-12-08): first code generation of the Gold Edition's default.xex (v0.0.0.3, XDK 2.0.4929),
+# as banjo-nx's tu_v3/g1 (renut-nx docs/title-update-3.md): the base's options, no address lists (no setjmp/longjmp,
+# no function boundaries, no keep lists), non_argument_as_local off until its audit runs on this code.
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+non_volatile_as_local = true
+non_volatile_as_local_keep = ["v64-v127"]
+elide_lr_stores = true
+
+project_name = "renut"
+file_path = "assets/default.xex"
+out_directory_path = "generated"
+
+[functions]
+# First Gold codegen (2026-12-08): twelve "target not in any function" (tools/ppc_dis.py on gold_image.bin). Eleven are the
+# base's bit-set leaf repeated per class (`li r7,1; stw r4,28(r1); rlwinm r8,r4,0,27,31; ...`), each right after an
+# `addi r3,r3,12; b <its sibling>` adjustor thunk; the twelfth (0x8263BB78, `lwz r3,180(r3); cmplwi; beqlr`) starts right
+# after a `mtctr r11; bctr` and is reached by the tail jump at 0x826336AC.
+"0x82263340" = { }
+"0x8227A3A8" = { }
+"0x82358D18" = { }
+"0x8263BB78" = { }
+"0x823B2748" = { }
+"0x8227A1B8" = { }
+"0x8217E500" = { }
+"0x823EAFB0" = { }
+"0x82261000" = { }
+"0x82263298" = { }
+"0x8227A260" = { }
+"0x82328E10" = { }

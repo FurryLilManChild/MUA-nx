@@ -1,0 +1,310 @@
+# mua-nx gold (2026-12-08): Renut's hooks from the base disc's addresses (XDK 2.0.3424) to the Gold Edition's
+# (2.0.4929). One line per active hook: the base function, its Gold address (or - to leave it unhooked), the evidence.
+# Sources: the state tables (InitializeApiState's records, base 82891FA0 / 82892430, Gold 828C2D68 / 828C3218), the
+# function map (out/gmap2, 'same' / 'shape' with the private fields agreeing: tools/gold_hook_check.py), and by hand.
+sub_82473178 sub_8248B858 map shape (D3DDevice_InsertCallback_hook)
+sub_8246C180 sub_824845B0 map shape (D3DDevice_AddRef_hook)
+sub_8246C3E0 sub_82484810 map same, fields 1.00 (D3DDevice_AcquireThreadOwnership_hook)
+sub_8246C420 sub_82484850 map same, fields 1.00 (D3DDevice_ReleaseThreadOwnership_hook)
+sub_8247C7A8 sub_82495508 map shape (D3DDevice_GetDeviceCaps_hook)
+sub_8248A130 sub_82497E98 SynchronizeToPresentationInterval (unpaired): fields 0x33A4->0x3484, 0x2D3C->0x2DC4, 0x2A39->0x2A3D (0.75)
+sub_8246F150 sub_82487458 map changed; addi r3,r31,13584 (0x3510) -> addi r30,r31,14852 (0x3A04, the +1268 zone); calls 0.67
+sub_8246F1F0 sub_82487538 map changed, the gamma pair's second (follows 82487458); callees 2/3
+sub_8246C660 sub_82484A90 map shape, fields 1.00 (Direct3D_CreateDevice_hook)
+sub_8246C318 sub_82484748 map doubtful; callers 4/4
+sub_82483D58 sub_8249DC50 map doubtful; callers 2/2, fields 0.67 (0x2D18 -> 0x2DA8 std, by hand)
+sub_82473C60 sub_8248C420 map changed; fields 0.91, read by hand (docs/gold-device-layout.md)
+sub_82473ED0 sub_8248C678 map doubtful; callers 2/2, fields 0x4DFC-0x4E08 -> 0x538C-0x5398, 0x33B0 -> 0x3490 by hand
+sub_824745C8 sub_8248CDB8 map changed; fields 1.00
+sub_82472E98 sub_8248B578 map shape, fields 1.00 (KickOff_hook)
+sub_82472CF8 sub_8248B3F0 map changed; callees 5/6, callers 1/1, fields 0.77
+sub_82473098 sub_8248B778 map shape (BeginRingBig_hook)
+sub_82472058 sub_8248A6D0 map skeleton; fields 1.00
+sub_824731D0 sub_8248B8B0 map doubtful; fields 0.95
+sub_8248A2B8 sub_82498340 Swap: 0x4E50-0x4E58 -> 0x53D8-0x53E0, 0x33D0 -> 0x34B0, 0x34D0 -> 0x39C4 (the map's 824A4E88 is a tiling function)
+sub_82472860 sub_8248AF28 map changed; callees 5/5, callers 5/6, fields 0.88
+sub_8246C240 sub_82484670 map shape, fields 1.00 (CBlocker_Check_hook)
+sub_82472FB8 sub_8248B698 map shape, fields 1.00 (IsFencePending_hook)
+sub_8265A188 sub_82674B48 map changed; callees 9/9, callers 1/1
+sub_8265A590 sub_82674F30 map changed; callees 9/9, callers 1/1
+sub_8265AEA0 sub_82675800 map changed; callees 9/9, callers 1/1
+sub_8265AA08 sub_82675388 map changed; callees 9/9, callers 1/1
+sub_82659778 sub_82674158 map changed; callees 10/10, callers 1/1, the ring at 0x30 by hand
+sub_82485B98 sub_824A5A80 ClearF (unpaired; the map gave 824A5A80 to SetPredication): Gold Clear 824A5BA8 calls it; fields 0x2F88->0x3010, 0x30A4->0x3130, 0x3264->0x32F4
+sub_82485F48 sub_824A5BA8 Clear (unpaired): callers 1/1, calls ClearF 824A5A80 as the base's calls 82485B98
+sub_824892A0 sub_824A2CB8 Resolve: the base's field set at Gold offsets (0.97), ld r11,40(r31)
+sub_824764C8 sub_8248F160 map changed; fields 1.00
+sub_824761C0 sub_8248EE60 map changed; fields 1.00
+sub_82471788 sub_82489E58 map shape (D3DDevice_CreateSurface_hook)
+sub_8247B570 sub_824942F8 map shape (D3DResource_Destroy_hook)
+sub_8247B990 sub_82494718 map same (D3D_UnlockResource_hook)
+sub_8247BD08 sub_82494A80 map same (D3DVertexBuffer_Unlock_hook)
+sub_8246FAE0 sub_82488160 map same (D3DSurface_UnlockRect_hook)
+sub_8247B758 sub_824944E0 map shape (LockResource_hook)
+sub_8247BCA8 sub_82494A30 map changed; callees 1/1, callers 3/3
+sub_8247BDC8 sub_82494B40 map changed; callees 1/1, callers 2/2
+sub_82470CA8 sub_82489378 map skeleton; callees 4/4, callers 2/2
+sub_82470D70 sub_82489440 map shape (D3D_Lock2DSurface_hook)
+sub_82470E00 sub_824894D0 map shape (D3D_Lock3DSurface_hook)
+sub_824714E0 sub_82489BA8 map same (D3DLineTexture_LockRect_hook)
+sub_82471948 sub_8248A018 map same (D3DSurface_LockRect_hook)
+sub_824719B0 sub_8248A080 map same (D3DVolume_LockBox_hook)
+sub_8247BA98 sub_82494820 map same (D3DResource_AddRef_hook)
+sub_8247BB10 sub_82494898 map same (D3DResource_Release_hook)
+sub_8247B4E0 sub_82494268 map same (D3DResource_GetType_hook)
+sub_824718B0 sub_82489F80 map same (D3DSurface_GetDesc_hook)
+sub_82471968 sub_8248A038 map same (D3DVolume_GetDesc_hook)
+sub_824706C8 sub_82488CB8 map changed; callers 1/1, callees 2/3
+sub_82470758 sub_82488DB8 map changed; callers 1/1, callees 2/3
+sub_82470300 sub_824888F0 map skeleton; callees 5/5, callers 2/2
+sub_824707E8 sub_82488EB8 map doubtful; callees 6/6, callers 4/5
+sub_82471410 sub_82489AE0 map same (D3DBaseTexture_GetLevelCount_hook)
+sub_8246FAC8 sub_82488148 map same (D3DArrayTexture_UnlockRect_hook)
+sub_8247BE28 sub_82494B88 map same (D3DConstantBuffer_Unlock_hook)
+sub_82471428 sub_82489AF0 map same (D3DTexture_GetSurfaceLevel_hook)
+sub_824714F8 sub_82489BC8 map same (D3DCubeTexture_GetCubeMapSurface_hook)
+sub_824715B8 sub_82489C88 map same (D3DVolumeTexture_GetVolumeLevel_hook)
+sub_8247BBE0 sub_82494968 map same (D3DDevice_CreateVertexBuffer_hook)
+sub_8247BD18 sub_82494A90 map same (D3DDevice_CreateIndexBuffer_hook)
+sub_82471668 sub_82489D38 map same (D3DDevice_CreateTexture_hook)
+sub_82470EA8 sub_82489578 map doubtful; callees 3/3, callers 1/1
+sub_8246FE30 sub_82488428 map doubtful; callees 3/3, callers 1/1
+sub_8246FC88 sub_82488280 map same (GetMaxMipLevels_hook)
+sub_8246FA30 sub_824880B0 map same (GetTextureDimensions_hook)
+sub_8246FB68 sub_824881E8 map same (BlockSizeOfGpuFormat_hook)
+sub_8246FD10 sub_82488308 map same (AlignTextureDimensions_hook)
+sub_824701A8 sub_82488798 map skeleton; callees 2/2, callers 2/2
+sub_82477E58 sub_82490BD8 map changed; callers 2/2, callees 4/7
+sub_82477D60 sub_82490AC8 map doubtful; callers 2/2, callees 2/5
+sub_824766F8 sub_8248F390 map same (D3DDevice_CreateVertexDeclaration_hook)
+sub_824763D0 sub_8248F068 map skeleton; callees 3/3, callers 1/1
+sub_8246D070 sub_82485548 render state 10 setter, Gold state table record 10
+sub_8246D0E8 sub_824855B8 render state 11 setter, Gold state table record 11
+sub_8246D0B8 sub_82485588 render state 12 setter, Gold state table record 12
+sub_8246CA28 sub_82484E58 render state 13 setter, Gold state table record 13
+sub_8246C9F8 sub_82484E28 render state 14 setter, Gold state table record 14
+sub_8246CA98 sub_82484EC0 render state 15 setter, Gold state table record 15
+sub_8246CE28 sub_82485250 render state 16 setter, Gold state table record 16
+sub_8246CF58 sub_82485380 render state 17 setter, Gold state table record 17
+sub_8246CBB8 sub_82484FE0 render state 18 setter, Gold state table record 18
+sub_8246CC48 sub_82485070 render state 19 setter, Gold state table record 19
+sub_8246CB28 sub_82484F50 render state 20 setter, Gold state table record 20
+sub_8246CD48 sub_82485170 render state 21 setter, Gold state table record 21
+sub_8246CDB8 sub_824851E0 render state 22 setter, Gold state table record 22
+sub_8246CCD8 sub_82485100 render state 23 setter, Gold state table record 23
+sub_8246CA58 sub_82484E88 render state 24 setter, Gold state table record 24
+sub_8246CEC0 sub_824852E8 render state 25 setter, Gold state table record 25
+sub_8246CF28 sub_82485350 render state 26 setter, Gold state table record 26
+sub_8246D128 sub_824855F0 render state 27 setter, Gold state table record 27
+sub_8246D170 sub_82485630 render state 28 setter, Gold state table record 28
+sub_8246D1E0 sub_82485698 render state 29 setter, Gold state table record 29
+sub_8246D220 sub_824856D0 render state 30 setter, Gold state table record 30
+sub_8246D260 sub_82485708 render state 31 setter, Gold state table record 31
+sub_8246D1B0 sub_82485668 render state 32 setter, Gold state table record 32
+sub_8246D370 sub_82485808 render state 33 setter, Gold state table record 33
+sub_8246D390 sub_82485828 render state 34 setter, Gold state table record 34
+sub_8246D3B0 sub_82485848 render state 35 setter, Gold state table record 35
+sub_8246D2C0 sub_82485768 render state 36 setter, Gold state table record 36
+sub_8246D300 sub_824857A0 render state 37 setter, Gold state table record 37
+sub_8246D340 sub_824857D8 render state 38 setter, Gold state table record 38
+sub_8246D290 sub_82485738 render state 39 setter, Gold state table record 39
+sub_8246D3D0 sub_82485868 render state 40 setter, Gold state table record 40
+sub_8246D3F0 sub_82485888 render state 41 setter, Gold state table record 41
+sub_8246D410 sub_824858A8 render state 42 setter, Gold state table record 42
+sub_8246D430 sub_824858C8 render state 43 setter, Gold state table record 43
+sub_8246D738 sub_82485BF0 render state 44 setter, Gold state table record 44
+sub_8246D798 sub_82485C50 render state 45 setter, Gold state table record 45
+sub_8246D728 sub_82485BE0 render state 46 setter, Gold state table record 46
+sub_8246D7F0 sub_82485CA8 render state 47 setter, Gold state table record 47
+sub_8246D5F8 sub_82485A90 render state 48 setter, Gold state table record 48
+sub_8246D628 sub_82485AC0 render state 49 setter, Gold state table record 49
+sub_8246F408 sub_82487960 render state 50 setter, Gold state table record 50
+sub_8246D488 sub_82485920 render state 51 setter, Gold state table record 51
+sub_8246D550 sub_824859E8 render state 52 setter, Gold state table record 52
+sub_8246D648 sub_82485AE0 render state 53 setter, Gold state table record 53
+sub_8246D680 sub_82485B20 render state 54 setter, Gold state table record 54
+sub_8246D6B8 sub_82485B60 render state 55 setter, Gold state table record 55
+sub_8246D6F0 sub_82485BA0 render state 56 setter, Gold state table record 56
+sub_8246DF48 sub_824863E0 render state 57 setter, Gold state table record 57
+sub_8246DED8 sub_82486370 render state 58 setter, Gold state table record 58
+sub_8246DF10 sub_824863A8 render state 59 setter, Gold state table record 59
+sub_8246D848 sub_82485D00 render state 60 setter, Gold state table record 60
+sub_8246D870 sub_82485D20 render state 61 setter, Gold state table record 61
+sub_8246D8A0 sub_82485D48 render state 62 setter, Gold state table record 62
+sub_8246D8D0 sub_82485D70 render state 63 setter, Gold state table record 63
+sub_8246D900 sub_82485D98 render state 64 setter, Gold state table record 64
+sub_8246D930 sub_82485DC0 render state 65 setter, Gold state table record 65
+sub_8246D960 sub_82485DE8 render state 66 setter, Gold state table record 66
+sub_8246D990 sub_82485E10 render state 67 setter, Gold state table record 67
+sub_8246D9B8 sub_82485E30 render state 68 setter, Gold state table record 68
+sub_8246D9E0 sub_82485E50 render state 69 setter, Gold state table record 69
+sub_8246DA10 sub_82485E78 render state 70 setter, Gold state table record 70
+sub_8246DA40 sub_82485EA0 render state 71 setter, Gold state table record 71
+sub_8246DA70 sub_82485EC8 render state 72 setter, Gold state table record 72
+sub_8246DAA0 sub_82485EF0 render state 73 setter, Gold state table record 73
+sub_8246DAD0 sub_82485F18 render state 74 setter, Gold state table record 74
+sub_8246DB00 sub_82485F40 render state 75 setter, Gold state table record 75
+sub_8246DBC8 sub_82486060 render state 76 setter, Gold state table record 76
+sub_8246DC18 sub_824860B0 render state 77 setter, Gold state table record 77
+sub_8246DCC8 sub_82486160 render state 78 setter, Gold state table record 78
+sub_8246DD78 sub_82486210 render state 79 setter, Gold state table record 79
+sub_8246DE28 sub_824862C0 render state 80 setter, Gold state table record 80
+sub_8246DF80 sub_82486418 render state 81 setter, Gold state table record 81
+sub_8246DFB8 sub_82486450 render state 82 setter, Gold state table record 82
+sub_8246DFE8 sub_82486480 render state 83 setter, Gold state table record 83
+sub_8246E008 sub_824864A8 render state 84 setter, Gold state table record 84
+sub_8246E038 sub_824864D8 render state 85 setter, Gold state table record 85
+sub_8246E070 sub_82486510 render state 86 setter, Gold state table record 86
+sub_8246E0A0 sub_82486540 render state 87 setter, Gold state table record 87
+sub_8246E0D0 sub_82486570 render state 88 setter, Gold state table record 88
+sub_8246E0F8 sub_82486598 render state 89 setter, Gold state table record 89
+sub_8246E160 sub_82486660 render state 90 setter, Gold state table record 90
+sub_8246E190 sub_82486690 render state 91 setter, Gold state table record 91
+sub_8246E1C0 sub_824866C0 render state 92 setter, Gold state table record 92
+sub_8246E1F0 sub_824866F0 render state 93 setter, Gold state table record 93
+sub_8246E210 sub_82486710 render state 94 setter, Gold state table record 94
+sub_8246E220 sub_82486720 render state 95 setter, Gold state table record 95
+sub_8246E128 sub_824865C8 render state 96 setter, Gold state table record 96
+sub_8246E970 sub_82486E70 sampler state 0 setter, Gold sampler table record 0
+sub_8246E9C0 sub_82486EC0 sampler state 1 setter, Gold sampler table record 1
+sub_8246EA10 sub_82486F10 sampler state 2 setter, Gold sampler table record 2
+sub_8246E900 sub_82486E00 sampler state 3 setter, Gold sampler table record 3
+sub_8246E3C8 sub_824868C8 sampler state 4 setter, Gold sampler table record 4
+sub_8246E240 sub_82486740 sampler state 5 setter, Gold sampler table record 5
+sub_8246E550 sub_82486A50 sampler state 6 setter, Gold sampler table record 6
+sub_8246E760 sub_82486C60 sampler state 7 setter, Gold sampler table record 7
+sub_8246E800 sub_82486D00 sampler state 8 setter, Gold sampler table record 8
+sub_8246E640 sub_82486B40 sampler state 9 setter, Gold sampler table record 9
+sub_8246E4B8 sub_824869B8 sampler state 10 setter, Gold sampler table record 10
+sub_8246E330 sub_82486830 sampler state 11 setter, Gold sampler table record 11
+sub_8246E5A8 sub_82486AA8 sampler state 12 setter, Gold sampler table record 12
+sub_8246E880 sub_82486D80 sampler state 13 setter, Gold sampler table record 13
+sub_8246EA60 sub_82486F60 sampler state 14 setter, Gold sampler table record 14
+sub_8246E6B8 sub_82486BB8 sampler state 15 setter, Gold sampler table record 15
+sub_8246EAB8 sub_82486FB8 sampler state 16 setter, Gold sampler table record 16
+sub_8246EB10 sub_82487010 sampler state 17 setter, Gold sampler table record 17
+sub_8246EB68 sub_82487068 sampler state 18 setter, Gold sampler table record 18
+sub_8246EBC0 sub_824870C0 sampler state 19 setter, Gold sampler table record 19
+sub_824719D0 sub_8248A0A0 map skeleton; fields 1.00, addi r11,r4,3102 by hand
+sub_8246EF10 sub_82487220 map changed; fields 1.00, (n+3081)*4 by hand
+sub_8246F0C0 sub_824873C8 map shape, fields 1.00 (D3DDevice_SetIndices_hook)
+sub_824766D8 sub_8248F378 map changed; stw r4,11684 by hand
+sub_8246ECE8 sub_824876F8 SetViewport: stores x, y, w, h, z at 0x30E0-0x30F4 and 0 at 0x30F8 (fields 0.95)
+sub_8246EC20 sub_82487120 map changed; scissor 0x30FC-0x3108 by hand
+sub_8246C718 sub_82484B48 map shape, fields 1.00 (D3D_SetSurfaceClip_hook)
+sub_8246F418 sub_82487AA8 map doubtful; fields 0.93
+sub_8246F748 sub_82487DD0 map doubtful; fields 0.93
+sub_8246F370 sub_82487A10 SetSurfaceInfo (unpaired): callers 2/2
+sub_8248A878 sub_824A1478 SetPredication (the map's 824A5A80 is ClearF): callers include the three tiling functions; fields 0x3098->0x3124, 0x3090->0x311C, 0x2E8B->0x2F13
+sub_824767D8 sub_8248F470 map changed; callers 4/4, 0x2A28 read in both
+sub_8247CB38 sub_82495898 map shape, fields 1.00 (D3DDevice_SetScreenExtentQueryMode_hook)
+sub_8246C550 sub_82484980 map shape, fields 1.00 (D3DDevice_UnsetAll_hook)
+sub_8246F278 sub_82487600 map changed; fields 1.00
+sub_82473100 sub_8248B7E0 map shape, fields 1.00 (D3DDevice_BlockUntilIdle_hook)
+sub_82476020 sub_8248ECA0 map changed; callers 5/5
+sub_82476078 sub_8248ED00 map changed; callers 5/5
+sub_8265A168 sub_82674B28 map shape, fields 1.00 (D3DDevice_EndIndexedVertices_hook)
+sub_8246D0B0 sub_82485580 render state 10 getter, Gold state table record 10
+sub_8246D118 sub_824855E0 render state 11 getter, Gold state table record 11
+sub_8246D0D8 sub_824855A8 render state 12 getter, Gold state table record 12
+sub_8246CA48 sub_82484E78 render state 13 getter, Gold state table record 13
+sub_8246CA18 sub_82484E48 render state 14 getter, Gold state table record 14
+sub_8246CB18 sub_82484F40 render state 15 getter, Gold state table record 15
+sub_8246CEB0 sub_824852D8 render state 16 getter, Gold state table record 16
+sub_8246CFF0 sub_82485420 render state 17 getter, Gold state table record 17
+sub_8246CC38 sub_82485060 render state 18 getter, Gold state table record 18
+sub_8246CCC8 sub_824850F0 render state 19 getter, Gold state table record 19
+sub_8246CBA8 sub_82484FD0 render state 20 getter, Gold state table record 20
+sub_8246CDA8 sub_824851D0 render state 21 getter, Gold state table record 21
+sub_8246CE18 sub_82485240 render state 22 getter, Gold state table record 22
+sub_8246CD38 sub_82485160 render state 23 getter, Gold state table record 23
+sub_8246CA88 sub_82484EB0 render state 24 getter, Gold state table record 24
+sub_8246CEF8 sub_82485320 render state 25 getter, Gold state table record 25
+sub_8246CF48 sub_82485370 render state 26 getter, Gold state table record 26
+sub_8246D168 sub_82485628 render state 27 getter, Gold state table record 27
+sub_8246D1A0 sub_82485658 render state 28 getter, Gold state table record 28
+sub_8246D210 sub_824856C0 render state 29 getter, Gold state table record 29
+sub_8246D250 sub_824856F8 render state 30 getter, Gold state table record 30
+sub_8246D280 sub_82485728 render state 31 getter, Gold state table record 31
+sub_8246D1D0 sub_82485688 render state 32 getter, Gold state table record 32
+sub_8246D388 sub_82485820 render state 33 getter, Gold state table record 33
+sub_8246D3A8 sub_82485840 render state 34 getter, Gold state table record 34
+sub_8246D3C8 sub_82485860 render state 35 getter, Gold state table record 35
+sub_8246D2F0 sub_82485790 render state 36 getter, Gold state table record 36
+sub_8246D330 sub_824857C8 render state 37 getter, Gold state table record 37
+sub_8246D360 sub_824857F8 render state 38 getter, Gold state table record 38
+sub_8246D2B0 sub_82485758 render state 39 getter, Gold state table record 39
+sub_8246D3E8 sub_82485880 render state 40 getter, Gold state table record 40
+sub_8246D408 sub_824858A0 render state 41 getter, Gold state table record 41
+sub_8246D428 sub_824858C0 render state 42 getter, Gold state table record 42
+sub_8246D470 sub_82485908 render state 43 getter, Gold state table record 43
+sub_8246D788 sub_82485C40 render state 44 getter, Gold state table record 44
+sub_8246D7E0 sub_82485C98 render state 45 getter, Gold state table record 45
+sub_8246D730 sub_82485BE8 render state 46 getter, Gold state table record 46
+sub_8246D838 sub_82485CF0 render state 47 getter, Gold state table record 47
+sub_8246D618 sub_82485AB0 render state 48 getter, Gold state table record 48
+sub_8246D640 sub_82485AD8 render state 49 getter, Gold state table record 49
+sub_8246D480 sub_82485918 render state 50 getter, Gold state table record 50
+sub_8246D530 sub_824859C8 render state 51 getter, Gold state table record 51
+sub_8246D5E8 sub_82485A80 render state 52 getter, Gold state table record 52
+sub_8246D678 sub_82485B18 render state 53 getter, Gold state table record 53
+sub_8246D6B0 sub_82485B58 render state 54 getter, Gold state table record 54
+sub_8246D6E8 sub_82485B98 render state 55 getter, Gold state table record 55
+sub_8246D720 sub_82485BD8 render state 56 getter, Gold state table record 56
+sub_8246DF70 sub_82486408 render state 57 getter, Gold state table record 57
+sub_8246DF00 sub_82486398 render state 58 getter, Gold state table record 58
+sub_8246DF38 sub_824863D0 render state 59 getter, Gold state table record 59
+sub_8246DB28 sub_82485F60 render state 60 getter, Gold state table record 60
+sub_8246DB38 sub_82485F70 render state 61 getter, Gold state table record 61
+sub_8246DB48 sub_82485F80 render state 62 getter, Gold state table record 62
+sub_8246DB58 sub_82485F90 render state 63 getter, Gold state table record 63
+sub_8246DB68 sub_82485FA0 render state 64 getter, Gold state table record 64
+sub_8246DB78 sub_82485FB0 render state 65 getter, Gold state table record 65
+sub_8246DB88 sub_82485FC0 render state 66 getter, Gold state table record 66
+sub_8246DB98 sub_82485FD0 render state 67 getter, Gold state table record 67
+sub_8246DBA8 sub_82485FE0 render state 68 getter, Gold state table record 68
+sub_8246DBB8 sub_82485FF0 render state 69 getter, Gold state table record 69
+sub_8246DC08 sub_824860A0 render state 76 getter, Gold state table record 76
+sub_8246DCC0 sub_82486158 render state 77 getter, Gold state table record 77
+sub_8246DD70 sub_82486208 render state 78 getter, Gold state table record 78
+sub_8246DE20 sub_824862B8 render state 79 getter, Gold state table record 79
+sub_8246DED0 sub_82486368 render state 80 getter, Gold state table record 80
+sub_8246DFA8 sub_82486440 render state 81 getter, Gold state table record 81
+sub_8246DFD8 sub_82486470 render state 82 getter, Gold state table record 82
+sub_8246E000 sub_824864A0 render state 83 getter, Gold state table record 83
+sub_8246E028 sub_824864C8 render state 84 getter, Gold state table record 84
+sub_8246E058 sub_824864F8 render state 85 getter, Gold state table record 85
+sub_8246E098 sub_82486538 render state 86 getter, Gold state table record 86
+sub_8246E0C8 sub_82486568 render state 87 getter, Gold state table record 87
+sub_8246E0F0 sub_82486590 render state 88 getter, Gold state table record 88
+sub_8246E120 sub_824865C0 render state 89 getter, Gold state table record 89
+sub_8246E180 sub_82486680 render state 90 getter, Gold state table record 90
+sub_8246E1B0 sub_824866B0 render state 91 getter, Gold state table record 91
+sub_8246E1E0 sub_824866E0 render state 92 getter, Gold state table record 92
+sub_8246E208 sub_82486708 render state 93 getter, Gold state table record 93
+sub_8246E218 sub_82486718 render state 94 getter, Gold state table record 94
+sub_8246E230 sub_82486730 render state 95 getter, Gold state table record 95
+sub_8246E150 sub_824865E8 render state 96 getter, Gold state table record 96
+sub_8246E9A8 sub_82486EA8 sampler state 0 getter, Gold sampler table record 0
+sub_8246E9F8 sub_82486EF8 sampler state 1 getter, Gold sampler table record 1
+sub_8246EA48 sub_82486F48 sampler state 2 getter, Gold sampler table record 2
+sub_8246E950 sub_82486E50 sampler state 3 getter, Gold sampler table record 3
+sub_8246E488 sub_82486988 sampler state 4 getter, Gold sampler table record 4
+sub_8246E300 sub_82486800 sampler state 5 getter, Gold sampler table record 5
+sub_8246E590 sub_82486A90 sampler state 6 getter, Gold sampler table record 6
+sub_8246E7C0 sub_82486CC0 sampler state 7 getter, Gold sampler table record 7
+sub_8246E870 sub_82486D70 sampler state 8 getter, Gold sampler table record 8
+sub_8246E6A8 sub_82486BA8 sampler state 9 getter, Gold sampler table record 9
+sub_8246E540 sub_82486A40 sampler state 10 getter, Gold sampler table record 10
+sub_8246E3B8 sub_824868B8 sampler state 11 getter, Gold sampler table record 11
+sub_8246E630 sub_82486B30 sampler state 12 getter, Gold sampler table record 12
+sub_8246E8F0 sub_82486DF0 sampler state 13 getter, Gold sampler table record 13
+sub_8246EAA0 sub_82486FA0 sampler state 14 getter, Gold sampler table record 14
+sub_8246E718 sub_82486C18 sampler state 15 getter, Gold sampler table record 15
+sub_8246EAF8 sub_82486FF8 sampler state 16 getter, Gold sampler table record 16
+sub_8246EB50 sub_82487050 sampler state 17 getter, Gold sampler table record 17
+sub_8246EBA8 sub_824870A8 sampler state 18 getter, Gold sampler table record 18
+sub_8246EC08 sub_82487108 sampler state 19 getter, Gold sampler table record 19
+sub_82659C28 sub_826745F8 BeginIndexedVertices (raw hook): map changed; callees 10/10, callers 1/1
+sub_8248AA00 sub_824A15E8 BeginTiling (raw hook, unpaired): callers 1/1; fields by hand 0x30B8->0x3144, 0x3260-0x3284->0x32F0-0x3314, 0x32D0->0x33B0
+sub_8248AEF8 sub_824A1B70 EndTiling (raw hook, unpaired): callers 1/1; fields by hand 0x326C->0x32FC, 0x32A0->0x3330, 0x32D0->0x33B0

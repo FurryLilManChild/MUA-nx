@@ -1,0 +1,60 @@
+# Marvel: Ultimate Alliance Gold for the Switch: your options. Every other setting is built into the NRO
+# (app/mua_switch_defaults.toml). Delete this file and the game writes it again at the next start.
+# The game menu (+ and - together) changes the options it shows and writes them here.
+
+# Samples per pixel of the game's edge smoothing (MSAA): 1 = off (this port's tested setting).
+msaa_level = 1
+
+# Frame pacing: "Off" leaves it to the game's own limit (30 fps, as on the Xbox 360). This port's tested setting.
+frame_cap = "Off"
+
+# The game's language: 1 = English (the disc has English voices and English or Italian text).
+user_language = 1
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+# Players 3 and 4: [input_p3] and [input_p4] with the same names (the menu's P3 and P4 tabs write them).
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

@@ -1,0 +1,19 @@
+# Prefetch rules (tools/prefetch_ahead.py), found by tools/prefetch_tune.py on a trace of this game.
+825E1C44 lines 568f    # sub_825E1C08 lwzx r9,r9,r11: without it +0.28 % of the cycles
+825DCB70 ahead 128    # sub_825DCB00 lwz r11,12(r3): without it +0.11 % of the cycles
+824794D0 array 4 0 40 96    # sub_82479498 lwz r3,0(r31): without it +0.10 % of the cycles
+8212E538 lines 132 376f 84f    # sub_8212E410 lwz r3,8(r30): without it +0.07 % of the cycles
+824A7438 lines 0    # sub_824A73C8 lwz r10,0(r11): without it +0.07 % of the cycles
+825E2EC8 array 4 36 96    # sub_825E2E88 lwz r4,0(r31): without it +0.06 % of the cycles
+825E91A0 array 4 10    # sub_825E9168 lwz r30,0(r26): without it +0.06 % of the cycles
+825003F0 ahead 64    # sub_825003D0 lbz r10,16(r11): without it +0.06 % of the cycles
+825C7774 ahead 64    # sub_825C7740 lbz r11,92(r11): without it +0.06 % of the cycles
+825E6168 ahead 64    # sub_825E5FE8 lwz r10,24(r4): without it +0.04 % of the cycles
+825E9290 lines 12 96    # sub_825E9168 lwz r4,0(r31): without it +0.04 % of the cycles
+825E929C ahead 128    # sub_825E9168 lwz r10,24(r4): without it +0.03 % of the cycles
+825D8EC8 lines 24    # sub_825D8EB0 lwz r30,12(r27): without it +0.03 % of the cycles
+825E2ED4 ahead 128    # sub_825E2E88 lwz r10,24(r4): without it +0.03 % of the cycles
+82478BE4 ahead 64    # sub_82478B78 lwz r10,0(r29): without it +0.03 % of the cycles
+824A7458 ahead 384    # sub_824A73C8 lwz r10,0(r11): without it +0.02 % of the cycles
+825E6138 ahead 64    # sub_825E5FE8 lwz r31,16(r11): without it +0.02 % of the cycles
+825E615C ahead 64    # sub_825E5FE8 lwz r4,0(r31): without it +0.02 % of the cycles

@@ -1,0 +1,364 @@
+# mua-nx (2026-12-04): Renut's hooks (the base's Katamari addresses, XDK 2.0.5632) placed by hand in Marvel: Ultimate
+# Alliance (XDK 2.0.3424). One line per hook: the base's function, this game's address (or - to leave it unhooked),
+# the evidence. No signature table or reference port exists at or near XDK 2.0.3424 (docs/mua-notes.md, "Renut's D3D
+# hooks"), so every line is from this game's own code: kernel imports, call chains (generated tree), the state tables,
+# and shape comparison with TFU-nx-ult's XDK 2.0.6534 functions (its image read only).
+#
+# Non-state hooks: the shape of TFU-nx-ult's hooked function of the same name scored against every function of
+# this game's block 0x82460000-0x82490000 (opcode sequences, registers and immediates ignored), the best taken at 0.8
+# or more, 0.6-0.8 marked CHECK, hand decisions (call chains, link order of twin pairs) where noted. OPEN: not found.
+sub_824E0590  82473178  D3DDevice_InsertCallback: shape 1.00 to TFU-nx-ult's D3DDevice_InsertCallback_hook 822D9EE8 (next 8247B3B0 0.78)
+sub_824D01C8  8246C180  D3DDevice_AddRef: shape 1.00 to TFU-nx-ult's D3DDevice_AddRef_hook 822D8338 (next 82467B78 0.83)
+sub_824D0430  8246C3E0  D3DDevice_AcquireThreadOwnership: shape 1.00 to TFU-nx-ult's D3DDevice_AcquireThreadOwnership_hook 822D85A8 (next 8246C318 0.84)
+sub_824D0470  8246C420  D3DDevice_ReleaseThreadOwnership: shape 1.00 to TFU-nx-ult's D3DDevice_ReleaseThreadOwnership_hook 822D85E8 (next 8248C688 0.75)
+sub_824E6410  8247C7A8  D3DDevice_GetDeviceCaps: shape 1.00 to TFU-nx-ult's D3DDevice_GetDeviceCaps_hook 822DDBE8 (next 82472A48 0.86)
+sub_824E89E8  8248A130  D3D_SynchronizeToPresentationInterval: shape 0.83 to TFU-nx-ult's 822E8E98 (next 82484AA0 0.48). Arguments: reads r3 only (TFU r3 r4); the hook ignores its second argument, so it fits
+sub_824DE218  8246F150  D3DDevice_SetGammaRamp: shape 0.74 with SetPWLGamma's twin sub_8246F1F0; the first of the two by link order, as in TFU. CHECK the flags form (xdk-notes: Flags taken at 2.0.9407 and 2.0.11164)
+sub_824DE2F8  8246F1F0  D3DDevice_SetPWLGamma: the second of the twin pair (see SetGammaRamp). CHECK the flags form
+sub_824D0598  8246C660  Direct3D_CreateDevice: allocates the 0x5000 device (li r3,20480, 128 alignment, sub_8246C1F0; Katamari 0x5700) and calls the device init sub_82474360; called by the game's sub_82500FE8; shape 0.92
+sub_824D0368  8246C318  D3DDevice_Release: shape 1.00 to TFU-nx-ult's D3DDevice_Release_hook 822D84D0 (next 8247B490 0.86)
+sub_824ED278  82483D58  D3D_XenonGpu_Initialize: called by the device init sub_82474360 (VdInitializeEngines caller sub_82474260, ring setup sub_824731D0) and calls KickOff sub_82472E98, as TFU's 822EDAB8 is called by its twin and calls its KickOff; shape 0.86
+sub_824E11A0  82473C60  D3D_InitializeApiState: shape 0.92 to TFU-nx-ult's D3D_InitializeApiState_hook 822E1218 (next 8246F418 0.46)
+sub_824E1408  82473ED0  D3D_InitializePresentationParameters: shape 0.69 to TFU-nx-ult's D3D_InitializePresentationParameters_hook 822E1480 (next 82467020 0.37). CHECK
+sub_824E1B50  824745C8  D3D_CDevice_Uninitialize: one of the three VdShutdownEngines callers, and the only one reached from D3DDevice_Release 8246C318 (as N&B's is from its Release); the others are the engine init sub_82474260 (its error path) and sub_82473C38 (no callers). CHECK
+sub_824E0298  82472E98  D3D_CDevice_KickOff: shape 0.95 to TFU-nx-ult's KickOff_hook 822D9BE8 (next 82479980 0.61)
+sub_824E0110  82472CF8  D3D_CDevice_KickOffSegment: shape 0.87 to TFU-nx-ult's KickOffSegment_hook 822D9A60 (next 82472A68 0.48)
+sub_824E04B0  82473098  D3D_CDevice_BeginRingBig: shape 1.00 to TFU-nx-ult's BeginRingBig_hook 822D9E08 (next 82473178 0.62)
+sub_8255A200  -  D3D_CDevice_BeginRingManual: Katamari's game code calls it; no function here returns the device ring pointer (+0x28) alone except sub_825537C0, a shared "return field +0x28" getter in 20 vtables (8200113C ...), so not this. Not needed unless a later sweep finds a caller. OPEN
+sub_824DF3F0  82472058  D3D_RingBufferDeviceAllocate: shape 1.00 to TFU-nx-ult's RingBufferDeviceAllocate_hook 822D8D30 (next 82472CF8 0.44)
+sub_824E05E8  824731D0  D3DDevice_SetRingBufferParameters: shape 0.94 to TFU-nx-ult's D3DDevice_SetRingBufferParameters_hook 822D9F40 (next 8248DE80 0.32)
+sub_824E8E90  8248A2B8  D3DDevice_Swap: the only caller of VdSwap (with VdGetSystemCommandBuffer, VdPersistDisplay); shape 0.68; callers the present path sub_824F8DD8 and the thread sub_82484898
+sub_824DFC48  82472860  D3D_CDevice_BlockOnFence: shape 0.94 to TFU-nx-ult's BlockOnFence_hook 822D9588 (next 82471C18 0.62)
+sub_824D0290  8246C240  D3D_CBlocker_Check: shape 0.89 to TFU-nx-ult's CBlocker_Check_hook 822D83F8 (next 8248D210 0.54)
+sub_824E03D0  82472FB8  D3DDevice_IsFencePending: shape 1.00 to TFU-nx-ult's IsFencePending_hook 822D9D20 (next 8247BB90 0.68)
+sub_824D9D08  8265A188  D3DDevice_DrawVertices: shape 0.87 to TFU's DrawVertices 8281E2B8 over the whole image (outside the Direct3D block, as TFU's 8281xxxx draws are; few callers, the game's draw wrappers sub_824E6350 / sub_824E6500; calls KickOff sub_82472E98 and the block's draw internals, as TFU's calls its KickOff 822D9BE8). CHECK the argument registers
+sub_824DA0F0  8265A590  D3DDevice_DrawIndexedVertices: shape 0.89 to TFU's 8281E6A0 (outside the Direct3D block, as TFU's 8281xxxx draws are; few callers, the game's draw wrappers sub_824E6350 / sub_824E6500; calls KickOff sub_82472E98 and the block's draw internals, as TFU's calls its KickOff 822D9BE8). CHECK the argument registers
+sub_824DA9C0  8265AEA0  D3DDevice_DrawIndexedTessellatedVertices: shape 0.90 to TFU's 8281EAF8 (outside the Direct3D block, as TFU's 8281xxxx draws are; few callers, the game's draw wrappers sub_824E6350 / sub_824E6500; calls KickOff sub_82472E98 and the block's draw internals, as TFU's calls its KickOff 822D9BE8). CHECK the argument registers
+sub_824D9758  -  D3DDevice_DrawVerticesUP: no function found: no draw here copies caller vertex data (the game fills BeginVertices 82659778's space itself)
+sub_824D92B8  82659778  D3DDevice_BeginVertices: takes r3 r4 r5 r6 (device, primitive, vertex count, stride: the hook's form), sizes the ring space as count * stride / 4 words, writes the draw packet, keeps the ring state at device +0x3314 / +0x3318 / +0x3320, sets dirty bit 0x1000 and returns the vertex pointer (r28) for the caller to fill; caller the game's draw wrapper sub_824E6350. CHECK the device offsets the hook's FlushDeferredVertices reads
+sub_824F3248  82485B98  D3DDevice_ClearF: Clear sub_82485F48 (shape 0.98 to TFU's Clear) calls only this, and it calls SetPredication: ClearF with the clear routine inline at this XDK (TFU: Clear -> ClearF 822F67F0 -> 822F6160). Arguments: r3 device, r4 flags (low 4 bits), r5 rect pointer (tested for 0), r6 color, f1 Z, r8 stencil (f1 takes r7's slot), the hook's own form (device, flags, rect, color, double z, stencil); TFU's reads fewer because its ClearF hands off
+sub_824F3370  82485F48  D3DDevice_Clear: shape 0.98 to TFU-nx-ult's D3DDevice_Clear_hook 822F6918 (next 82484380 0.51)
+sub_824F12B8  824892A0  D3DDevice_Resolve: shape 0.83 to TFU-nx-ult's D3DDevice_Resolve_hook 822F47A8 (next 82485360 0.37)
+sub_824EFBC8  8248AA00  raw hook BeginTiling (draw.cpp: Katamari's full form r4 Flags, r5 Count, r6 rects, r7 colour, f1 Z, r9 stencil): this function takes exactly r4, r5, r6, r7, f1, r9 and calls SetViewport 8246ECE8, ClearF 82485B98 and KickOff, and one caller. CHECK the device offsets the hook reads (+0x337C flags, +0x3380 to +0x3394 clear values at 2.0.5632) against the 0x5000 device
+sub_824F0150  8248AEF8  raw hook EndTiling (Katamari's r4, r5, r6, r7, f1, r9, r10): this function takes r4, r6, r7, f1, r9, r10 at entry (r5 later), calls Resolve 824892A0 and SetPredication 8248A878, one caller. CHECK the device offsets as for BeginTiling. The neighbours 8248B3A0 (ClearF, SetPredication, SetViewport; takes r3 r4) and 8248B690 (SetPredication, 8248B5C8; takes r3) look like the short Begin/End forms and are not hooked by the base
+sub_824E9428  -  D3DDevice_Present: not found as a function: the present path sub_824F8DD8 (reached through a pointer; calls Resolve sub_824892A0, Sync sub_8248A130 and Swap) looks like the game's own present with Direct3D's inlined; best shape 0.48. OPEN
+sub_824D4930  824764C8  D3DDevice_SetVertexShader: shape 0.93; the second of the twin pair, as in TFU
+sub_824D4630  824761C0  D3DDevice_SetPixelShader: shape 0.94 (SetVertexShader's twin sub_824764C8 0.93); the first by link order, as in TFU
+sub_824D23F8  82471788  D3DDevice_CreateSurface: shape 1.00 to TFU-nx-ult's D3DDevice_CreateSurface_hook 822DC130 (next 82471668 0.62)
+sub_824DB028  8247B570  D3DResource_Destroy: shape 1.00 to TFU-nx-ult's D3DResource_Destroy_hook 822DC958 (next 82473C60 0.46)
+sub_824DB448  8247B990  D3D_UnlockResource: shape 0.99 to TFU-nx-ult's D3D_UnlockResource_hook 822DCD78 (next 8246EF10 0.45)
+sub_824DB7B0  8247BD08  D3DVertexBuffer_Unlock: shape 1.00 to TFU-nx-ult's D3DVertexBuffer_Unlock_hook 822DD0E8 (next 8247BE28 0.75)
+sub_824D0700  8246FAE0  D3DSurface_UnlockRect: shape 1.00 to TFU-nx-ult's D3DSurface_UnlockRect_hook 822DA438 (next 8246FAC8 0.83)
+sub_824DB210  8247B758  D3D_LockResource: shape 1.00 to TFU-nx-ult's LockResource_hook 822DCB40 (next 8248F4D8 0.38)
+sub_824DB760  8247BCA8  D3DVertexBuffer_Lock: shape 0.73 to TFU-nx-ult's 822DD098 (next 8247BDC8 0.68). Arguments: reads r4 OffsetToLock, which TFU's ignores: when SizeToLock is not 0 it returns the buffer base plus the offset. The hook returned the base: changed in resource.cpp (mua-nx, 2026-12-04) to lock as this game does
+sub_824DB870  8247BDC8  D3DIndexBuffer_Lock: follows CreateIndexBuffer 8247BD18 in link order and calls LockResource 8247B758 (its only callers are VertexBuffer_Lock, this and sub_82470CA8); the hook's form exactly (flags | 2, base at +0x18, size at +0x1C). Reads OffsetToLock like VertexBuffer_Lock: the same change made in resource.cpp
+sub_824D1918  82470CA8  D3D_LockSurface: shape 1.00 to TFU-nx-ult's D3D_LockSurface_hook 822DB650 (next 824714F8 0.54)
+sub_824D19E0  82470D70  D3D_Lock2DSurface: shape 1.00 to TFU-nx-ult's D3D_Lock2DSurface_hook 822DB718 (next 82470E00 0.90)
+sub_824D1A70  82470E00  D3D_Lock3DSurface: shape 1.00 to TFU-nx-ult's D3D_Lock3DSurface_hook 822DB7A8 (next 82470D70 0.90)
+sub_824D2148  824714E0  D3DLineTexture_LockRect: shape 1.00 to TFU-nx-ult's D3DLineTexture_LockRect_hook 822DBE88 (next 82466B58 1.00)
+sub_824D25B8  82471948  D3DSurface_LockRect: shape 1.00 to TFU-nx-ult's D3DSurface_LockRect_hook 822DC2F0 (next 824719B0 0.88)
+sub_824D2620  824719B0  D3DVolume_LockBox: shape 1.00 to TFU-nx-ult's D3DVolume_LockBox_hook 822DC358 (next 82471948 0.88)
+sub_824DB550  8247BA98  D3DResource_AddRef: shape 1.00 to TFU-nx-ult's D3DResource_AddRef_hook 822DCE88 (next 8247BB10 0.94)
+sub_824DB5C8  8247BB10  D3DResource_Release: shape 1.00 to TFU-nx-ult's D3DResource_Release_hook 822DCF00 (next 8247BA98 0.94)
+sub_824DAF98  8247B4E0  D3DResource_GetType: shape 1.00 to TFU-nx-ult's D3DResource_GetType_hook 822DC898 (next 82478FD0 0.55)
+sub_824D2520  824718B0  D3DSurface_GetDesc: shape 1.00 to TFU-nx-ult's D3DSurface_GetDesc_hook 822DC258 (next 82472CB0 0.61)
+sub_824D25D8  82471968  D3DVolume_GetDesc: shape 1.00 to TFU-nx-ult's D3DVolume_GetDesc_hook 822DC310 (next 8248F948 0.82)
+sub_824D1258  824706C8  D3D_Get2DSurfaceDesc: shape 0.68 with its twin sub_82470758; the first by link order, as in TFU. CHECK
+sub_824D1358  82470758  D3D_Get3DSurfaceDesc: shape 0.68; the second of the twin pair. CHECK
+sub_824D0E90  82470300  D3D_GetLevelLayout: shape 0.99 to TFU-nx-ult's LevelLayout_hook 822DABC8 (next 8246FE30 0.32)
+sub_824D1458  824707E8  D3D_GetSubresourceLayout: shape 0.98 to TFU-nx-ult's SubresourceLayout_hook 822DB190 (next 8246FE30 0.41)
+sub_824D2080  82471410  D3DBaseTexture_GetLevelCount: shape 1.00 to TFU-nx-ult's D3DBaseTexture_GetLevelCount_hook 822DBDB8 (next 8248E630 0.75)
+sub_824D06E8  8246FAC8  D3DArrayTexture_UnlockRect: shape 1.00 to TFU-nx-ult's D3DArrayTexture_UnlockRect_hook 822DA420 (next 8246FAE0 0.83)
+sub_824DB8B8  8247BE28  D3DConstantBuffer_Unlock: shape 1.00 to TFU-nx-ult's D3DConstantBuffer_Unlock_hook 822DD1F0 (next 82465508 1.00)
+sub_824D2090  82471428  D3DTexture_GetSurfaceLevel: shape 0.91 to TFU-nx-ult's D3DTexture_GetSurfaceLevel_hook 822DBDD0 (next 824715B8 0.89)
+sub_824D2160  824714F8  D3DCubeTexture_GetCubeMapSurface: shape 0.91 to TFU-nx-ult's D3DCubeTexture_GetCubeMapSurface_hook 822DBEA0 (next 82471428 0.85)
+sub_824D2228  824715B8  D3DVolumeTexture_GetVolumeLevel: shape 0.95 to TFU-nx-ult's D3DVolumeTexture_GetVolumeLevel_hook 822DBF60 (next 82471428 0.89)
+sub_824DB698  8247BBE0  D3DDevice_CreateVertexBuffer: shape 0.86 to TFU-nx-ult's D3DDevice_CreateVertexBuffer_hook 822DCFD0 (next 8247BD18 0.72)
+sub_824DB7C0  8247BD18  D3DDevice_CreateIndexBuffer: shape 1.00 to TFU-nx-ult's D3DDevice_CreateIndexBuffer_hook 822DD0F8 (next 8247BBE0 0.74)
+sub_824D22D8  82471668  D3DDevice_CreateTexture: shape 1.00 to TFU-nx-ult's D3DDevice_CreateTexture_hook 822DC010 (next 82471788 0.58)
+sub_824D1B18  82470EA8  D3D_SetTextureHeader: shape 0.78 to TFU-nx-ult's SetTextureHeader_hook 822DB850 (next 824711B8 0.32). CHECK
+sub_824D09C8  8246FE30  D3D_FindTextureSize: shape 0.99 to TFU-nx-ult's FindTextureSize_hook 822DA700 (next 824707E8 0.38)
+sub_824D0820  8246FC88  D3D_GetMaxMipLevels: shape 1.00 to TFU-nx-ult's GetMaxMipLevels_hook 822DA558 (next 824676D0 0.43)
+sub_824D0650  8246FA30  D3D_GetTextureDimensions: shape 1.00 to TFU-nx-ult's GetTextureDimensions_hook 822DA388 (next 82460620 0.47)
+sub_824D0788  8246FB68  D3D_BlockSizeOfGpuFormat: shape 1.00 to TFU-nx-ult's BlockSizeOfGpuFormat_hook 822DA4C0 (next 82488B20 0.62)
+sub_824D08A8  8246FD10  D3D_AlignTextureDimensions: shape 0.99 to TFU-nx-ult's AlignTextureDimensions_hook 822DA5E0 (next 82470E00 0.49)
+sub_824D0D38  824701A8  D3D_GetMipTailLevelOffsetCoords: shape 1.00 to TFU-nx-ult's GetMipTailLevelOffsetCoords_hook 822DAA70 (next 82470CA8 0.47)
+sub_824D6120  82477E58  D3DDevice_CreateVertexShader: shape 0.82 to TFU-nx-ult's D3DDevice_CreateVertexShader_hook 822E57B8 (next 82477D60 0.62)
+sub_824D6010  82477D60  D3DDevice_CreatePixelShader: shape 0.72 to TFU-nx-ult's D3DDevice_CreatePixelShader_hook 822E56A8 (next 82477E58 0.62). CHECK
+sub_824D4C50  824766F8  D3DDevice_CreateVertexDeclaration: walks the D3DVERTEXELEMENT9 list in r3 to the 0xFF end, allocates count*12+56 with flags 0x24800000 (sub_824689E0) and fills it, as TFU's 822E41A0 does through 822E40B0 (shape 0.78 to that); the fill is inline here. Returns the declaration, the hook's form
+sub_824D4838  824763D0  XGRegisterVertexShader: shape 1.00 to TFU-nx-ult's XGRegisterVertexShader_hook 822E3D88 (next 82479F10 0.48)
+sub_824D2640  824719D0  D3DDevice_SetTexture: shape 0.79 to TFU-nx-ult's D3DDevice_SetTexture_hook 822DC378 (next 8246EF10 0.58). CHECK
+sub_824A3D40  -  D3DDevice_SetTexture_Inline: Katamari's inline copy of SetTexture in its game code (sub_824A3D40); this game's copies, if any, are not found yet
+sub_824DDFE0  8246EF10  D3DDevice_SetStreamSource: shape 0.97 to TFU-nx-ult's D3DDevice_SetStreamSource_hook 822D72B0 (next 8246F0C0 0.65)
+sub_824DE188  8246F0C0  D3DDevice_SetIndices: shape 1.00 to TFU-nx-ult's D3DDevice_SetIndices_hook 822D7458 (next 8248E5B8 0.64)
+sub_824D4B48  824766D8  D3DDevice_SetVertexDeclaration: by link order between SetVertexShader's AddRef stub 82476690 and the declaration builder, as TFU's 822E4098; the same body (store r4 in the device, set a dirty bit in device+16), but at device+0x2D10 (TFU +0x2E2C): a device-layout change. Not a state-table entry
+sub_824DE730  8246ECE8  D3DDevice_SetViewport: reads r4 as a D3DVIEWPORT9 pointer (lwz 0/4/8/12 for X, Y, Width, Height, lfs 16/20 for MinZ, MaxZ), the struct form; five callers. The float form D3D::SetViewport is inline here
+sub_824DE4B8  -  D3D_SetViewport: the float form is inline in D3DDevice_SetViewport 8246ECE8 at this XDK (the 0.68 shape match is that function, which takes a struct pointer in r4, not floats)
+sub_824DDEE0  8246EC20  D3DDevice_SetScissorRect: shape 0.75 to TFU-nx-ult's D3DDevice_SetScissorRect_hook 822D71B0 (next 8248D5A0 0.45). CHECK
+sub_824DB8C8  8246C718  D3D_SetSurfaceClip: shape 1.00 to TFU-nx-ult's D3D_SetSurfaceClip_hook 822D4B98 (next 824862A8 0.72)
+sub_824DE868  8246F418  D3DDevice_SetRenderTarget: shape 0.89 to TFU-nx-ult's D3DDevice_SetRenderTarget_hook 822D7C00 (next 82473C60 0.46)
+sub_824DEBD0  8246F748  D3DDevice_SetDepthStencilSurface: shape 0.87 to TFU-nx-ult's D3DDevice_SetDepthStencilSurface_hook 822D7F68 (next 8248A878 0.54)
+sub_824DE7D0  8246F370  D3D_SetSurfaceInfo: shape 1.00 to TFU-nx-ult's D3D_SetSurfaceInfo_hook 822D7B68 (next 8247A830 0.41)
+sub_824EFA58  8248A878  D3DDevice_SetPredication: calls KickOff sub_82472E98 only, as TFU's SetPredication 822F3570 calls its KickOff only; shape 0.85. CHECK: XDK 2.0.3424 may predate predicated tiling
+sub_824D4CD8  824767D8  D3DDevice_SetShaderGPRAllocation: packs r5 / r6 (vertex and pixel counts) into device+0x2A28, writes the 0x5C8 packet after a KickOff 82472E98 check, then calls sub_82484DC0, as TFU's 822E4228 calls KickOff and CleanupGprAllocationSetup
+sub_824D3FE0  -  D3D_CleanupGprAllocationSetup: not a separate small function here; SetShaderGPRAllocation's callee sub_82484DC0 (894 lines, the dirty-state flush, its only caller) does the work, and hooking SetShaderGPRAllocation covers it
+sub_824E67C8  8247CB38  D3DDevice_SetScreenExtentQueryMode: shape 1.00 to TFU-nx-ult's D3DDevice_SetScreenExtentQueryMode_hook 822DE9F0 (next 82473030 0.89)
+sub_824D0488  8246C550  D3DDevice_UnsetAll: shape 1.00 to TFU-nx-ult's D3DDevice_UnsetAll_hook 822D85F8 (next 8248D3E0 0.52)
+sub_824DE3C0  8246F278  D3D_ResetAllState: shape 0.94 to TFU-nx-ult's D3D_ResetAllState_hook 822D7758 (next 82473100 0.57)
+sub_824E0518  82473100  D3DDevice_BlockUntilIdle: shape 1.00 to TFU-nx-ult's D3DDevice_BlockUntilIdle_hook 822D9E70 (next 82473030 0.82)
+sub_824D4470  82476020  D3DDevice_SetVertexShaderConstantB: shape 0.91 with its twin sub_82476078; the first by link order, as in TFU
+sub_824D44D0  82476078  D3DDevice_SetPixelShaderConstantB: shape 0.91; the second of the twin pair, as in TFU
+sub_823BB7C0  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_822E8660  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_82333708  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_82208C50  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_822050D0  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_821D55E8  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_823B7338  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_82A27180  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_825CA958  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_825AB958  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+sub_82235C88  -  Katamari's own game-function hook (not Direct3D): does not apply to this game
+#
+# State tables: render 0x82892018 (87 records), sampler 0x82892430 (20). d3d_native_state.cpp's kRenderStateTable and
+# kSamplerStateTable move to these. Each record paired with TFU-nx-ult's tables (0x82F439B0, 91; 0x82F43DF8, 20) by
+# the default values (87 of 87 and 20 of 20 equal, in order; TFU's 87-90 are states added after 2.0.3424) and by the
+# shapes of the getters and setters (80 of 87 render pairs and 20 of 20 sampler pairs at 0.6 or more; the low ones:
+# getters 60-65, one shared function here, and setter 33, 0.58, to read). The base numbers its render-state hooks
+# from 10 (SetRenderStateHook<10> is ZEnable): its state N is table record N-10, as TFU-nx-ult's own hooks show (its
+# record 0 is hooked as state 10). Corrected 2026-12-04 13:40: the first version paired state N with record N, ten
+# off for every render-state hook. All 208 that TFU also hooks now agree with TFU's composed through the pairs.
+sub_824DC2F8  8246D070  render state 10 setter: table 0x82892018 record 0 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 0, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DC368  8246D0E8  render state 11 setter: table 0x82892018 record 1 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 1, default 0x00000003; paired by defaults, 87/87 equal)
+sub_824DC338  8246D0B8  render state 12 setter: table 0x82892018 record 2 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 2, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBBD8  8246CA28  render state 13 setter: table 0x82892018 record 3 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 3, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBBA8  8246C9F8  render state 14 setter: table 0x82892018 record 4 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 4, default 0x00000006; paired by defaults, 87/87 equal)
+sub_824DBC40  8246CA98  render state 15 setter: table 0x82892018 record 5 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 5, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBFD0  8246CE28  render state 16 setter: table 0x82892018 record 6 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 6, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC100  8246CF58  render state 17 setter: table 0x82892018 record 7 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 7, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DBD60  8246CBB8  render state 18 setter: table 0x82892018 record 8 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 8, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBDF0  8246CC48  render state 19 setter: table 0x82892018 record 9 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 9, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBCD0  8246CB28  render state 20 setter: table 0x82892018 record 10 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 10, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBEF0  8246CD48  render state 21 setter: table 0x82892018 record 11 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 11, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBF60  8246CDB8  render state 22 setter: table 0x82892018 record 12 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 12, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBE80  8246CCD8  render state 23 setter: table 0x82892018 record 13 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 13, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBC08  8246CA58  render state 24 setter: table 0x82892018 record 14 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 14, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC068  8246CEC0  render state 25 setter: table 0x82892018 record 15 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 15, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC0D0  8246CF28  render state 26 setter: table 0x82892018 record 16 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 16, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC3A0  8246D128  render state 27 setter: table 0x82892018 record 17 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 17, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC3E0  8246D170  render state 28 setter: table 0x82892018 record 18 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 18, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC448  8246D1E0  render state 29 setter: table 0x82892018 record 19 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 19, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC480  8246D220  render state 30 setter: table 0x82892018 record 20 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 20, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC4B8  8246D260  render state 31 setter: table 0x82892018 record 21 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 21, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC418  8246D1B0  render state 32 setter: table 0x82892018 record 22 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 22, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC5B8  8246D370  render state 33 setter: table 0x82892018 record 23 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 23, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC5D8  8246D390  render state 34 setter: table 0x82892018 record 24 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 24, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC5F8  8246D3B0  render state 35 setter: table 0x82892018 record 25 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 25, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC518  8246D2C0  render state 36 setter: table 0x82892018 record 26 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 26, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC550  8246D300  render state 37 setter: table 0x82892018 record 27 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 27, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC588  8246D340  render state 38 setter: table 0x82892018 record 28 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 28, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC4E8  8246D290  render state 39 setter: table 0x82892018 record 29 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 29, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC618  8246D3D0  render state 40 setter: table 0x82892018 record 30 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 30, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC638  8246D3F0  render state 41 setter: table 0x82892018 record 31 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 31, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC658  8246D410  render state 42 setter: table 0x82892018 record 32 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 32, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC678  8246D430  render state 43 setter: table 0x82892018 record 33 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 33, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC9A0  8246D738  render state 44 setter: table 0x82892018 record 34 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 34, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DCA00  8246D798  render state 45 setter: table 0x82892018 record 35 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 35, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DC990  8246D728  render state 46 setter: table 0x82892018 record 36 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 36, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCA58  8246D7F0  render state 47 setter: table 0x82892018 record 37 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 37, default 0x42800000; paired by defaults, 87/87 equal)
+sub_824DC840  8246D5F8  render state 48 setter: table 0x82892018 record 38 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 38, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DC870  8246D628  render state 49 setter: table 0x82892018 record 39 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 39, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DE720  8246F408  render state 50 setter: table 0x82892018 record 40 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 40, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC6D0  8246D488  render state 51 setter: table 0x82892018 record 41 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 41, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC798  8246D550  render state 52 setter: table 0x82892018 record 42 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 42, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC890  8246D648  render state 53 setter: table 0x82892018 record 43 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 43, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC8D0  8246D680  render state 54 setter: table 0x82892018 record 44 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 44, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC910  8246D6B8  render state 55 setter: table 0x82892018 record 45 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 45, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC950  8246D6F0  render state 56 setter: table 0x82892018 record 46 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 46, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DD190  8246DF48  render state 57 setter: table 0x82892018 record 47 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 47, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DD120  8246DED8  render state 58 setter: table 0x82892018 record 48 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 48, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD158  8246DF10  render state 59 setter: table 0x82892018 record 49 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 49, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DCAB0  8246D848  render state 60 setter: table 0x82892018 record 50 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 50, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCAD0  8246D870  render state 61 setter: table 0x82892018 record 51 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 51, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCAF8  8246D8A0  render state 62 setter: table 0x82892018 record 52 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 52, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCB20  8246D8D0  render state 63 setter: table 0x82892018 record 53 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 53, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCB48  8246D900  render state 64 setter: table 0x82892018 record 54 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 54, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCB70  8246D930  render state 65 setter: table 0x82892018 record 55 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 55, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCB98  8246D960  render state 66 setter: table 0x82892018 record 56 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 56, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCBC0  8246D990  render state 67 setter: table 0x82892018 record 57 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 57, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCBE0  8246D9B8  render state 68 setter: table 0x82892018 record 58 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 58, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCC00  8246D9E0  render state 69 setter: table 0x82892018 record 59 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 59, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCC28  8246DA10  render state 70 setter: table 0x82892018 record 60 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 60, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCC50  8246DA40  render state 71 setter: table 0x82892018 record 61 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 61, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCC78  8246DA70  render state 72 setter: table 0x82892018 record 62 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 62, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCCA0  8246DAA0  render state 73 setter: table 0x82892018 record 63 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 63, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCCC8  8246DAD0  render state 74 setter: table 0x82892018 record 64 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 64, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCCF0  8246DB00  render state 75 setter: table 0x82892018 record 65 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 65, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCE10  8246DBC8  render state 76 setter: table 0x82892018 record 66 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 66, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DCE60  8246DC18  render state 77 setter: table 0x82892018 record 67 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 67, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCF10  8246DCC8  render state 78 setter: table 0x82892018 record 68 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 68, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCFC0  8246DD78  render state 79 setter: table 0x82892018 record 69 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 69, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD070  8246DE28  render state 80 setter: table 0x82892018 record 70 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 70, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD1C8  8246DF80  render state 81 setter: table 0x82892018 record 71 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 71, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD200  8246DFB8  render state 82 setter: table 0x82892018 record 72 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 72, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD230  8246DFE8  render state 83 setter: table 0x82892018 record 73 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 73, default 0x0000FFFF; paired by defaults, 87/87 equal)
+sub_824DD258  8246E008  render state 84 setter: table 0x82892018 record 74 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 74, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD288  8246E038  render state 85 setter: table 0x82892018 record 75 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 75, default 0x00000087; paired by defaults, 87/87 equal)
+sub_824DD2C0  8246E070  render state 86 setter: table 0x82892018 record 76 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 76, default 0x40000000; paired by defaults, 87/87 equal)
+sub_824DD2F0  8246E0A0  render state 87 setter: table 0x82892018 record 77 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 77, default 0x40000000; paired by defaults, 87/87 equal)
+sub_824DD320  8246E0D0  render state 88 setter: table 0x82892018 record 78 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 78, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD348  8246E0F8  render state 89 setter: table 0x82892018 record 79 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 79, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD410  8246E160  render state 90 setter: table 0x82892018 record 80 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 80, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD440  8246E190  render state 91 setter: table 0x82892018 record 81 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 81, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD470  8246E1C0  render state 92 setter: table 0x82892018 record 82 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 82, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4A0  8246E1F0  render state 93 setter: table 0x82892018 record 83 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 83, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4C0  8246E210  render state 94 setter: table 0x82892018 record 84 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 84, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4D0  8246E220  render state 95 setter: table 0x82892018 record 85 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 85, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD378  8246E128  render state 96 setter: table 0x82892018 record 86 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 86, default 0x00000002; paired by defaults, 87/87 equal)
+sub_824DD3A8  -  render state 97 setter: table record 87 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC220  -  render state 98 setter: table record 88 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC258  -  render state 99 setter: table record 89 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC2C8  -  render state 100 setter: table record 90 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DDC30  8246E970  sampler state 0 setter: table 0x82892430 record 0 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDC80  8246E9C0  sampler state 1 setter: table 0x82892430 record 1 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDCD0  8246EA10  sampler state 2 setter: table 0x82892430 record 2 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDBC0  8246E900  sampler state 3 setter: table 0x82892430 record 3 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD680  8246E3C8  sampler state 4 setter: table 0x82892430 record 4 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD4F0  8246E240  sampler state 5 setter: table 0x82892430 record 5 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD810  8246E550  sampler state 6 setter: table 0x82892430 record 6 (default 0x00000002; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDA20  8246E760  sampler state 7 setter: table 0x82892430 record 7 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDAC0  8246E800  sampler state 8 setter: table 0x82892430 record 8 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD900  8246E640  sampler state 9 setter: table 0x82892430 record 9 (default 0x00000001; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD778  8246E4B8  sampler state 10 setter: table 0x82892430 record 10 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD5E8  8246E330  sampler state 11 setter: table 0x82892430 record 11 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD868  8246E5A8  sampler state 12 setter: table 0x82892430 record 12 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDB40  8246E880  sampler state 13 setter: table 0x82892430 record 13 (default 0x0000000D; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDD20  8246EA60  sampler state 14 setter: table 0x82892430 record 14 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD978  8246E6B8  sampler state 15 setter: table 0x82892430 record 15 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDD78  8246EAB8  sampler state 16 setter: table 0x82892430 record 16 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDDD0  8246EB10  sampler state 17 setter: table 0x82892430 record 17 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDE28  8246EB68  sampler state 18 setter: table 0x82892430 record 18 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDE80  8246EBC0  sampler state 19 setter: table 0x82892430 record 19 (default 0x00000001; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DC330  8246D0B0  render state 10 getter: table 0x82892018 record 0 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 0, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DC390  8246D118  render state 11 getter: table 0x82892018 record 1 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 1, default 0x00000003; paired by defaults, 87/87 equal)
+sub_824DC358  8246D0D8  render state 12 getter: table 0x82892018 record 2 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 2, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBBF8  8246CA48  render state 13 getter: table 0x82892018 record 3 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 3, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBBC8  8246CA18  render state 14 getter: table 0x82892018 record 4 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 4, default 0x00000006; paired by defaults, 87/87 equal)
+sub_824DBCC0  8246CB18  render state 15 getter: table 0x82892018 record 5 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 5, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC058  8246CEB0  render state 16 getter: table 0x82892018 record 6 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 6, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC1A0  8246CFF0  render state 17 getter: table 0x82892018 record 7 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 7, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DBDE0  8246CC38  render state 18 getter: table 0x82892018 record 8 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 8, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBE70  8246CCC8  render state 19 getter: table 0x82892018 record 9 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 9, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBD50  8246CBA8  render state 20 getter: table 0x82892018 record 10 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 10, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBF50  8246CDA8  render state 21 getter: table 0x82892018 record 11 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 11, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DBFC0  8246CE18  render state 22 getter: table 0x82892018 record 12 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 12, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBEE0  8246CD38  render state 23 getter: table 0x82892018 record 13 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 13, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DBC30  8246CA88  render state 24 getter: table 0x82892018 record 14 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 14, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC0A0  8246CEF8  render state 25 getter: table 0x82892018 record 15 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 15, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC0F0  8246CF48  render state 26 getter: table 0x82892018 record 16 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 16, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC3D8  8246D168  render state 27 getter: table 0x82892018 record 17 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 17, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC408  8246D1A0  render state 28 getter: table 0x82892018 record 18 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 18, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC470  8246D210  render state 29 getter: table 0x82892018 record 19 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 19, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC4A8  8246D250  render state 30 getter: table 0x82892018 record 20 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 20, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC4D8  8246D280  render state 31 getter: table 0x82892018 record 21 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 21, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC438  8246D1D0  render state 32 getter: table 0x82892018 record 22 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 22, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC5D0  8246D388  render state 33 getter: table 0x82892018 record 23 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 23, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC5F0  8246D3A8  render state 34 getter: table 0x82892018 record 24 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 24, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC610  8246D3C8  render state 35 getter: table 0x82892018 record 25 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 25, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC540  8246D2F0  render state 36 getter: table 0x82892018 record 26 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 26, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC578  8246D330  render state 37 getter: table 0x82892018 record 27 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 27, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC5A8  8246D360  render state 38 getter: table 0x82892018 record 28 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 28, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC508  8246D2B0  render state 39 getter: table 0x82892018 record 29 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 29, default 0x00000007; paired by defaults, 87/87 equal)
+sub_824DC630  8246D3E8  render state 40 getter: table 0x82892018 record 30 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 30, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC650  8246D408  render state 41 getter: table 0x82892018 record 31 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 31, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC670  8246D428  render state 42 getter: table 0x82892018 record 32 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 32, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC6B8  8246D470  render state 43 getter: table 0x82892018 record 33 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 33, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC9F0  8246D788  render state 44 getter: table 0x82892018 record 34 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 34, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DCA48  8246D7E0  render state 45 getter: table 0x82892018 record 35 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 35, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DC998  8246D730  render state 46 getter: table 0x82892018 record 36 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 36, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCAA0  8246D838  render state 47 getter: table 0x82892018 record 37 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 37, default 0x42800000; paired by defaults, 87/87 equal)
+sub_824DC860  8246D618  render state 48 getter: table 0x82892018 record 38 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 38, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DC888  8246D640  render state 49 getter: table 0x82892018 record 39 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 39, default 0xFFFFFFFF; paired by defaults, 87/87 equal)
+sub_824DC6C8  8246D480  render state 50 getter: table 0x82892018 record 40 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 40, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC778  8246D530  render state 51 getter: table 0x82892018 record 41 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 41, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC830  8246D5E8  render state 52 getter: table 0x82892018 record 42 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 42, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DC8C8  8246D678  render state 53 getter: table 0x82892018 record 43 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 43, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC908  8246D6B0  render state 54 getter: table 0x82892018 record 44 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 44, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC948  8246D6E8  render state 55 getter: table 0x82892018 record 45 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 45, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DC988  8246D720  render state 56 getter: table 0x82892018 record 46 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 46, default 0x0000000F; paired by defaults, 87/87 equal)
+sub_824DD1B8  8246DF70  render state 57 getter: table 0x82892018 record 47 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 47, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DD148  8246DF00  render state 58 getter: table 0x82892018 record 48 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 48, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD180  8246DF38  render state 59 getter: table 0x82892018 record 49 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 49, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DCD10  8246DB28  render state 60 getter: table 0x82892018 record 50 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 50, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD20  8246DB38  render state 61 getter: table 0x82892018 record 51 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 51, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD30  8246DB48  render state 62 getter: table 0x82892018 record 52 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 52, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD40  8246DB58  render state 63 getter: table 0x82892018 record 53 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 53, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD50  8246DB68  render state 64 getter: table 0x82892018 record 54 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 54, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD60  8246DB78  render state 65 getter: table 0x82892018 record 55 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 55, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD70  8246DB88  render state 66 getter: table 0x82892018 record 56 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 56, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD80  8246DB98  render state 67 getter: table 0x82892018 record 57 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 57, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCD90  8246DBA8  render state 68 getter: table 0x82892018 record 58 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 58, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCDA0  8246DBB8  render state 69 getter: table 0x82892018 record 59 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 59, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCDB0  -  render state 70 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 60 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCDC0  -  render state 71 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 61 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCDD0  -  render state 72 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 62 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCDE0  -  render state 73 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 63 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCDF0  -  render state 74 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 64 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCE00  -  render state 75 getter: the base's state N is table record N-10 (TFU-nx-ult hooks its record 0 as state 10); record 65 of 0x82892018 points this getter, as records 60-65, at one shared function 0x82636C80 (outside the D3D block): no getter of its own
+sub_824DCE50  8246DC08  render state 76 getter: table 0x82892018 record 66 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 66, default 0x00000001; paired by defaults, 87/87 equal)
+sub_824DCF08  8246DCC0  render state 77 getter: table 0x82892018 record 67 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 67, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DCFB8  8246DD70  render state 78 getter: table 0x82892018 record 68 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 68, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD068  8246DE20  render state 79 getter: table 0x82892018 record 69 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 69, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD118  8246DED0  render state 80 getter: table 0x82892018 record 70 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 70, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD1F0  8246DFA8  render state 81 getter: table 0x82892018 record 71 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 71, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD220  8246DFD8  render state 82 getter: table 0x82892018 record 72 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 72, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD250  8246E000  render state 83 getter: table 0x82892018 record 73 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 73, default 0x0000FFFF; paired by defaults, 87/87 equal)
+sub_824DD278  8246E028  render state 84 getter: table 0x82892018 record 74 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 74, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD2A8  8246E058  render state 85 getter: table 0x82892018 record 75 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 75, default 0x00000087; paired by defaults, 87/87 equal)
+sub_824DD2E8  8246E098  render state 86 getter: table 0x82892018 record 76 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 76, default 0x40000000; paired by defaults, 87/87 equal)
+sub_824DD318  8246E0C8  render state 87 getter: table 0x82892018 record 77 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 77, default 0x40000000; paired by defaults, 87/87 equal)
+sub_824DD340  8246E0F0  render state 88 getter: table 0x82892018 record 78 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 78, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD370  8246E120  render state 89 getter: table 0x82892018 record 79 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 79, default 0x3F800000; paired by defaults, 87/87 equal)
+sub_824DD430  8246E180  render state 90 getter: table 0x82892018 record 80 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 80, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD460  8246E1B0  render state 91 getter: table 0x82892018 record 81 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 81, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD490  8246E1E0  render state 92 getter: table 0x82892018 record 82 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 82, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4B8  8246E208  render state 93 getter: table 0x82892018 record 83 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 83, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4C8  8246E218  render state 94 getter: table 0x82892018 record 84 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 84, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD4E0  8246E230  render state 95 getter: table 0x82892018 record 85 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 85, default 0x00000000; paired by defaults, 87/87 equal)
+sub_824DD398  8246E150  render state 96 getter: table 0x82892018 record 86 (the base's state N is table record N-10, as TFU-nx-ult's hooks have it; TFU record 86, default 0x00000002; paired by defaults, 87/87 equal)
+sub_824DD400  -  render state 97 getter: table record 87 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC248  -  render state 98 getter: table record 88 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC298  -  render state 99 getter: table record 89 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DC2E8  -  render state 100 getter: table record 90 of TFU-nx-ult (the base's state N is record N-10) has no counterpart: this XDK's render table has 87 records to TFU's 91
+sub_824DDC68  8246E9A8  sampler state 0 getter: table 0x82892430 record 0 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDCB8  8246E9F8  sampler state 1 getter: table 0x82892430 record 1 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDD08  8246EA48  sampler state 2 getter: table 0x82892430 record 2 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDC10  8246E950  sampler state 3 getter: table 0x82892430 record 3 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD740  8246E488  sampler state 4 getter: table 0x82892430 record 4 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD5B0  8246E300  sampler state 5 getter: table 0x82892430 record 5 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD850  8246E590  sampler state 6 getter: table 0x82892430 record 6 (default 0x00000002; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDA80  8246E7C0  sampler state 7 getter: table 0x82892430 record 7 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDB30  8246E870  sampler state 8 getter: table 0x82892430 record 8 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD968  8246E6A8  sampler state 9 getter: table 0x82892430 record 9 (default 0x00000001; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD800  8246E540  sampler state 10 getter: table 0x82892430 record 10 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD670  8246E3B8  sampler state 11 getter: table 0x82892430 record 11 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD8F0  8246E630  sampler state 12 getter: table 0x82892430 record 12 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDBB0  8246E8F0  sampler state 13 getter: table 0x82892430 record 13 (default 0x0000000D; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDD60  8246EAA0  sampler state 14 getter: table 0x82892430 record 14 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DD9D8  8246E718  sampler state 15 getter: table 0x82892430 record 15 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDDB8  8246EAF8  sampler state 16 getter: table 0x82892430 record 16 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDE10  8246EB50  sampler state 17 getter: table 0x82892430 record 17 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDE68  8246EBA8  sampler state 18 getter: table 0x82892430 record 18 (default 0x00000000; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+sub_824DDEC8  8246EC08  sampler state 19 getter: table 0x82892430 record 19 (default 0x00000001; paired with TFU 6534 by defaults, 87/87 and 20/20 equal, and by shape)
+#
+# Draws this game has that the base never hooks (hooked at this game's address in draw.cpp, 2026-12-04, marked
+# "mua-nx: this game's address" so tools/renut_hook_remap_mua.py leaves them; they call the same internals
+# as the hooked draws, so unhooked they would write ring packets nobody draws):
+#   8265AA08  DrawTessellatedVertices (device, primitive, start, count; r3-r6): DrawVertices's body (0.75) plus the
+#             tessellation registers written from tables by primitive type (device +0x2908 to +0x2914); between
+#             DrawIndexedVertices and DrawIndexedTessellatedVertices in link order. Caller sub_824E6350.
+#   82659C28  BeginIndexedVertices (device, primitive, BaseVertexIndex, NumVertices, IndexCount, IndexDataFormat,
+#             VertexStreamZeroStride, ppIndexData: r3-r10, the eighth argument on the stack): NumVertices * stride / 4
+#             words, r8 bit 2 tested (32-bit indices); BeginVertices's indexed twin. Caller sub_824E6500.
+#   8265A168  EndVertices (called by both draw wrappers after filling the Begin*Vertices space): m_pRing +0x28 =
+#             [+0x3314]. Bound to the base's D3DDevice_EndIndexedVertices_hook body (state.cpp), as dmc_devil-nx does.

@@ -1,0 +1,26 @@
+# mua-nx gold: named functions and function boundaries of Marvel: Ultimate Alliance Gold Edition (default.xex v0.0.0.3,
+# XDK 2.0.4929). Each entry carries its evidence (tools/ppc_dis.py on out/renut_image.bin). docs/gold-track.md.
+[functions]
+# First Gold codegen (2026-12-08): twelve "target not in any function". Eleven are the base's bit-set leaf repeated per
+# class (li r7,1; stw r4,28(r1); rlwinm r8,r4,0,27,31; ...), each right after an addi r3,r3,12; b <its sibling> adjustor
+# thunk; the twelfth (0x8263BB78: lwz r3,180(r3); cmplwi; beqlr) starts right after a mtctr r11; bctr and is reached by
+# the tail jump at 0x826336AC.
+"0x82263340" = { }
+"0x8227A3A8" = { }
+"0x82358D18" = { }
+"0x8263BB78" = { }
+"0x823B2748" = { }
+"0x8227A1B8" = { }
+"0x8217E500" = { }
+"0x823EAFB0" = { }
+"0x82261000" = { }
+"0x82263298" = { }
+"0x8227A260" = { }
+"0x82328E10" = { }
+# Second run's "Unresolved conditional branch to 0x82543CAC from 0x82543D00": 0x82543C70 is a 4-instruction vtable-call
+# thunk (lwz r11,0(r3); lwz r11,512(r11); mtctr r11; bctr). The function after it starts at 0x82543C80 (lwz r11,124(r3);
+# cmplwi; beq 0x82543CB4) and its early exit (li r3,1; blr at 0x82543CAC) was taken as the end, so its second half
+# (0x82543CB4) became a function branching back into the first. saulob's Gold recompilation has the same split
+# (cross-check, 2026-12-08).
+"0x82543C70" = { end = 0x82543C80 }
+"0x82543C80" = { end = 0x82543D1C }
