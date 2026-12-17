@@ -1,4 +1,4 @@
-# Marvel: Ultimate Alliance for Nintendo Switch (mua-nx) 0.8.0
+# Marvel: Ultimate Alliance for Nintendo Switch (mua-nx) 0.9.0
 
 A homebrew port of the Xbox 360 game Marvel: Ultimate Alliance (Gold Edition) to the Nintendo Switch, made with
 ReXGlue static recompilation and the Renut renderer on deko3d (the renut_nx_ultimate_base). It runs at 30 fps at
@@ -29,6 +29,13 @@ whole Switch package from it on your own computer, in your browser, including th
 
 At the first start the port writes its settings file, `switch/mua-nx/mua.toml`.
 
+## Update from an earlier version
+
+If you already have mua-nx installed, you do not need the installer again. Download the release's
+`mua-nx-<version>-update.zip` and unzip it to the root of your SD card, replacing the files. It holds only
+`switch/mua-nx/mua-nx.nro` and `switch/mua-nx/mua.toml`; your game files and shader files stay. The new `mua.toml`
+resets the port menu's options to the defaults: to keep yours, copy only `mua-nx.nro`.
+
 ## The port menu
 
 Press (+) and (-) together in game to open it. Changes apply at once; "Save and close" keeps them.
@@ -40,6 +47,9 @@ Press (+) and (-) together in game to open it. Changes apply at once; "Save and 
 - **FPS counter**, button layout (Xbox or Nintendo), Joy-Con sideways play, button remapping, the menu's colour, font
   and background.
 - **Frame generation (LSFG)**: experimental, see below.
+- **Third-person camera**: experimental. A camera close behind the heroes that you turn with the right stick, with its
+  distance, height and up/down direction. Off by default (the game's own camera). Cutscenes always use the game's
+  camera, and it does not stop at walls yet.
 
 ### Shadows and performance
 

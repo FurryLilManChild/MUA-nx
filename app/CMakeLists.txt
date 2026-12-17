@@ -395,6 +395,8 @@ set(RENUT_SOURCES
     src/mua_keys.cpp  # mua-nx (2026-12-04): the base's katamari_keys.cpp (the unbuilt files' keys, the frame cap)
     src/mua_limiter_wait.cpp  # mua-nx (2026-12-10): the game's frame limiter sleeps instead of spinning
     src/mua_shadows.cpp  # mua-nx (2026-12-10): the shadow-light cap (a picture setting, off by default)
+    src/mua_camera.cpp  # mua-nx 0.9 (2026-12-15): the third-person camera (off by default)
+    src/mua_heap_lock.cpp  # mua-nx (2026-12-16): the game's heap locks made real (the loading-screen freezes)
     src/renut_branch_thunks.cpp  # port 688: the `b target` thunks tools/branch_thunks.py lists (nothing without its .inc)
     src/game_menu.cpp  # blur-nx (2026-11-18): the game menu (A+B+X+Y+L+R on the Switch, F8 on the PC)
     src/mua_stream_trace.cpp  # mua-nx (2026-12-04): who queues the game's stream reads (mua_stream_trace)

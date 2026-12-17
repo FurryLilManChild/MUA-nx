@@ -12,9 +12,9 @@ and its Direct3D calls are drawn with the Renut renderer on deko3d. The port is 
 Use the web installer: **https://furrylilmanchild.github.io/mua-nx-installer/** (source:
 [mua-nx-installer](https://github.com/FurryLilManChild/mua-nx-installer)). It makes the whole Switch package from your
 own copy of the game, in your browser. The player's guide is [docs/release/README.md](docs/release/README.md), and this
-release's notes are [docs/release/RELEASE_NOTES_0.8.0.md](docs/release/RELEASE_NOTES_0.8.0.md).
+release's notes are [docs/release/RELEASE_NOTES_0.9.0.md](docs/release/RELEASE_NOTES_0.9.0.md).
 
-Current release: **0.8.0**. It is not 1.0 yet because the game has not been played through from start to finish on this
+Current release: **0.9.0**. It is not 1.0 yet because the game has not been played through from start to finish on this
 port.
 
 ## Building

@@ -520,6 +520,35 @@ std::vector<Setting> MakeSettings(const std::string& file) {
     x.always_in_file = false;
     s.push_back(std::move(x));
   }
+  // mua-nx 0.9 (2026-12-15, Mark: "start the third-person camera for 0.9"): the third-person camera (mua_camera.cpp;
+  // off by default, the game's own camera), its distance and its up/down direction; live. English in every language
+  // for now.
+  if (rex::cvar::GetFlagInfo("mua_cam_third_person")) {
+    const auto row = [&](const char* label, const char* key, std::vector<Choice> choices, int def, const char* help) {
+      Setting x;
+      x.label = label;
+      x.key = key;
+      x.help = help;
+      x.choices = std::move(choices);
+      x.default_choice = def;
+      x.always_in_file = false;
+      s.push_back(std::move(x));
+    };
+    row("Third-person camera (experimental)", "mua_cam_third_person",
+        {C(Tr(C_OFF), "false", "false"), C(Tr(C_ON), "true", "true")}, 0,
+        "A camera close behind the heroes that you turn with the right stick. Off: the game's own camera. "
+        "Cutscenes always use the game's camera. The camera does not stop at walls.");
+    row("Camera distance", "mua_cam_tp_distance",
+        {C("Near", "110", "110"), C("Medium", "150", "150"), C("Far", "220", "220")}, 1,
+        "How far the third-person camera stays from the heroes.");
+    // 2026-12-16 (Mark, camera test 2: "lower the camera's origin point some"): Low the new default, High test 2's.
+    row("Camera height", "mua_cam_tp_height",
+        {C("Low", "25", "25"), C("Medium", "35", "35"), C("High", "45", "45")}, 0,
+        "How high the third-person camera sits: Low is close to the action, High looks down on the heroes.");
+    row("Camera up/down", "mua_cam_tp_invert_y",
+        {C("Normal", "false", "false"), C("Inverted", "true", "true")}, 0,
+        "Normal: right stick up raises your view. Inverted: right stick up lowers it.");
+  }
   add(T_HANDHELD, "banjo_renut_render_height_handheld", false,
       {C("960x540", "540", "540"), C("1024x576", "576", "576"), C("1088x612", "612", "612"),
        C("1152x648", "648", "648"), C("1216x684", "684", "684"), C("1280x720", "720", "720")},

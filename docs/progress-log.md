@@ -2,7 +2,101 @@
 
 Newest first. Times are Eastern (US).
 
+## 2026-12-16 (Gold track, branch `gold-base757`)
+
+- Loading-screen freeze, Mephisto's Realm (Mark's save, camera test 3 build, switchlogs-cam/logs/renut_003.log): the
+  same freeze as Murderworld on 12-14. The stall watchdog's dumps (rex/banjo_profiler.log) put the main thread and the
+  loading thread XT@82548990 both inside the game heap's free-list code (n_82564408) at 100 % CPU, the loading thread
+  at a different pc in each dump: a cyclic free list from two writers. Cause: every heap method brackets its work with
+  the heap's Lock and Unlock (vtable slots 272, 280), and in every heap class of this executable those are empty stubs
+  (`li r3,1; blr`, `blr`). The free lists are reached only through sub_82565FD0 (slot 760), which calls Lock. The
+  current-heap stack (sub_825775A8 push, sub_82577688 pop, global unless the thread has a context, found by the
+  KTHREAD thread id) has no lock either. The 12-13 Murderworld crash ("call to function 0" in sub_82561018 after a
+  reference count reached zero) fits the same corruption. Fix for the whole class: app/src/mua_heap_lock.cpp, the nine
+  Lock-calling heap methods and the four current-heap push/pop functions under one host recursive mutex (cvar
+  mua_heap_lock, on; contended entries logged as `[mua_heap_lock]`). Every allocation of every level goes through
+  them. Exact (same guest code and order). Needs post_codegen in full (the hook drops sub_82565FD0's bulk copy) and a
+  full build.
+- 18:46 0.9.0 built (Mark: "make this a 0.9.0 build with the experimental 3rd person camera ... EITHER use the
+  installer if it's completely a fresh install, OR, include a zip with a toml and nro"). First pass: the hooks were
+  written through a macro, which tools/hook_bypass_check.py and localize_native.py cannot see (they read the literal
+  `REX_HOOK_RAW(sub_X)`), so sub_82565FD0 kept its bulk copy (a duplicate symbol at link). Rewritten one by one (374
+  hooked addresses, 0 bypassed; localize_native: "1 bulk entries a source defines as a hook left out: sub_82565FD0");
+  codegen and post_codegen again, copy_writeback_check clean. Build 29 steps plus the LTO link, exit 0. NRO SHA-256
+  8a38bcce89e4d33ef790bafac6bf12bb1c80fc23c54645b3bccf86a97f14e92e (79,283,964 bytes, release form: release shaders
+  ON); version 0.9.0, the heap lock and "Third-person camera (experimental)" checked in it; personal-details scan: the
+  expected hits only. ELF and map out/nx/elf/renut_gold_release_0.9.0.*. Test folder out/sd/switch/mua-nx-090 (the
+  camera test's mua.toml: stall watch and logs on). Release files out/release/0.9.0: mua-nx.nro and
+  mua-nx-0.9.0-update.zip (switch/mua-nx/mua-nx.nro and mua.toml from app/mua_switch.toml; 32,417,110 bytes, SHA-256
+  b1018536...d632015). Installer: release/mua-nx.nro, manifest version 0.9.0 and the NRO's hash (shaders and game data
+  unchanged), committed locally. Nothing pushed or published until Mark's Mephisto test passes.
+
 ## 2026-12-15 (Gold track, branch `gold-base757`)
+
+- 2026-12-16 12:42 Camera test 3 NRO staged in out/sd/switch/mua-nx-cam/mua-nx.nro, SHA-256
+  8f887d64c58f41f36f3622a764a7731c803aefde7380b71c29d26e240723077d (79.3 MB, release form). App-only build (5
+  steps, 512/512 LTO partitions, exit 0). ELF and map: out/nx/elf/renut_gold_cam_09c.*. Same personal-details scan
+  result as test 2. Same mua.toml.
+
+- 2026-12-16 12:10 Camera test 2 (Mark, Helicarrier, logs in switchlogs-cam/logs/renut_002.log): "it worked that
+  time ... everything worked the way you intended from a camera control perspective". Feedback: the camera sits too
+  high, above the heroes, most of all at Near; and skyboxes (the PC mod adds its own).
+  Log: startCutScene at 12:04:24, the right stick took the camera back at 12:04:25; a script camera command at 12:04:33
+  never ended (kept ours, mua_cam_tp_over_scripts). The look-at's height follows the floor (-83, -203): it is the
+  heroes' feet. Manager byte +0x4DE9 went 58 to 18 at the cutscene and stayed 18; camera +0x530 16 to 14 and stayed:
+  neither marks a cutscene's end. 30.7 to 31.0 fps, 1 % lows 24 to 28, GPU 14 ms, as without the camera.
+  Change (app only, no codegen): mua_cam_tp_height is an int, default 25 (was 45); mua_cam_tp_pitch 8 (was 15); eye
+  about 40 above the feet at Near (was 73). Menu row "Camera height": Low 25 (default), Medium 35, High 45.
+  Skyboxes: the 360 Gold data has none (no "sky" entry in z/assetsfb.zip); each map is one .fb bundle
+  (packages/generated/maps/...), where the PC mod edits loose .engb entity files and adds 23 skybox .igb files
+  (little-endian, about 40 MB each). The mod has no licence: its files are never shipped.
+
+- 2026-12-16 10:05 Camera test 2 NRO staged in out/sd/switch/mua-nx-cam/mua-nx.nro, SHA-256
+  e67dce9fdc516db4d254539771841d223a44a73e67ee8b289e369c18749b36de (79.3 MB, release form as test 1).
+  Codegen 113 written; mua_cam_enter sits in sub_821EA6E8 (renut_recomp.13.cpp). post_codegen 1826 of
+  1827 unchanged; hook_bypass_check 361 hooked, 0 bypassed; copy_writeback_check 0 over 10,775 bodies.
+  Switch build exit 0, 512/512 LTO partitions. ELF and map: out/nx/elf/renut_gold_cam_09b.*. Personal
+  details scan: only the game's "LearnMarkMiss", the font licence address and devkitPro's own /home/davem
+  library paths (in every NRO). Same mua.toml as test 1.
+- 2026-12-16 07:00 Camera test 1 (Mark, Helicarrier, switchlogs-cam): "didn't take effect at all ... normal camera".
+  The log: the apply hook ran (one line a second from 06:49:47, ours at yaw 110, distance 150), but over the level's
+  opening fly-in only; startCutScene's hook put the camera on hold at 06:49:57 and no endCutScene (nor cinematicEnd)
+  came for the rest of the session, so all of the play after the opening was on hold. And over the 10 s it did write,
+  the picture stayed the game's: the update builds its matrices (+0x198, +0x218, +0x258) from our eye, but the eye
+  and look-at were given back right after the matrix, and the camera's vtable has getters (+0x88 / +0x90 return
+  +0xB4 / +0xD4) that later readers use. The right stick never turned our yaw in those 10 s (no push, or none seen).
+  Changes for test 2 (not built: Mark's go first): mua_cam_tp_hold (on): ours stay in the camera until the next
+  update's entry (new hook mua_cam_enter at 0x821EA6E8, r3), as on the PC mod, which blocks the game's writes;
+  mua_cam_tp_stick_turn 0 by default (the PC mod leaves the left stick to the game); mua_cam_tp_stick_resume (on): a
+  push of the right stick past half takes the camera back from a hold; the log line every second, on hold or not, with
+  the stick and candidate cutscene bytes (game manager 0x8297716C +0x31AD, endCutScene's bit 0x80; manager 0x82B68A40
+  +0x4DE9, startCutScene / cinematic bits 0x40 / 0x80; camera +0x530 / +0x531).
+- 23:26 Camera test NRO staged in out/sd/switch/mua-nx-cam (Mark's go): mua-nx.nro SHA-256 af176aac...50ce0ec9
+  (79.3 MB) and a mua.toml (the 12-15 test toml with mua_cam_third_person and mua_cam_log on); ELF and map
+  out/nx/elf/renut_gold_cam_09a.*. codegen (113 written; all 19 camera hooks in app/generated), post_codegen in full
+  (1,792 of 1,827 unchanged), hook_bypass_check 361 hooked / 0 bypassed, copy_writeback_check 0 return reports.
+  Switch build in app/out/switch-pgouse757 (same PGO profile, LTO, 512 partitions, 0 failed); the folder still has
+  the release build's BANJO_RENUT_RELEASE_SHADERS=ON (the configure runs only once), so this NRO is the release
+  form: no game shader inside, the installer's shader files next to it, a drop-in for an installed 0.8.0 folder.
+  First try stopped at step 6: X_INPUT_STATE needs rex::input::. NRO strings: no personal details.
+- Evening: 0.9 third-person camera, first code (not built yet: Mark's go first, another project was building).
+  - Reference read for facts only (no licence, nothing copied): Darkcloud's PC "Third Person Mod" v1.4 (MarvelMods
+    topic 11548). Its camera is an ASI plugin ported from a Cheat Engine table: it blocks the game's camera writes and
+    sets rotation, zoom, a Z offset and FOV 70 each tick; its level-script edits sit on Outsider's Expanded Game mod.
+  - The 360 camera (default.xex): one object at 0x82980F28 (vtable 0x8200F164; sub_821EC668 builds it). Update
+    sub_821EA6E8: look-at desired +0xA8 / current +0xB4, eye +0xC8 / +0xD4, distance +0x17C / +0x180, pitch +0x308 /
+    +0x30C, yaw +0x2FC / +0x300 (Z up). sub_821E72E0 (called at 0x821EAAF0, r4 = eye) builds the camera matrix at +0x198
+    from eye and look-at. Settings by name in the reset sub_821EB3C0: camera_dist 350, min/max 205/350, pitch 45,
+    north 30; camera_freeview is a developer console mode (bit 0x20 of +0x530), not used.
+  - app/src/mua_camera.cpp (mua_cam_third_person, off by default; menu rows "Third-person camera", "Camera distance",
+    "Camera up/down"): before the matrix, the eye goes on an orbit (right stick: yaw and pitch) around the game's
+    look-at raised 45; after it the game gets its own eye and look-at back. The controller filter takes player one's
+    right stick and turns every left stick by our yaw minus the game's. Script command hooks (the table at 0x82014244):
+    startCutScene / cinematicStart to endCutScene / cinematicEnd give the picture back to the game's camera; camera
+    commands (cameraMove, cameraPan, ...) until cameraReset do too only with mua_cam_tp_over_scripts off. mua_cam_log:
+    a line a second. 19 [[midasm_hook]] entries in app/renut_config.toml.
+  - Open until the first test: the left-stick turn's direction (mua_cam_tp_stick_turn 1 / -1), whether the game uses
+    the right stick itself, whether anything culls by the game's own eye.
 
 - 09:55 Release 0.8.0 (Mark: the game is 0.8.0, not 1.0, until it is played through; the installer is 1.0).
   - Full installer test by Mark: the page in his own browser at 127.0.0.1 made mua-nx.zip (6,086,382,148 bytes, the

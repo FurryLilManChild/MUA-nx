@@ -370,3 +370,127 @@ registers = ["r29"]
 name = "mua_shadow_light_skip"
 address = 0x823AF318
 registers = ["r9", "r19", "r14"]
+
+# mua-nx 0.9 (2026-12-15, Mark: "start the third-person camera for 0.9"): the third-person camera
+# (app/src/mua_camera.cpp, mua_cam_third_person; off by default). The camera hooks take r31, the camera object
+# (0x82980F28); the script command hooks (handler entries, from the command table at 0x82014244) take r3, unused.
+# the camera update, before bl sub_821E72E0 (the camera matrix from the eye at r4 = r31+0xD4 and the look-at at +0xB4)
+[[midasm_hook]]
+name = "mua_cam_apply"
+address = 0x821EAAF0
+registers = ["r31"]
+
+# right after it: the game's own eye and look-at back (only with mua_cam_tp_hold off)
+[[midasm_hook]]
+name = "mua_cam_restore"
+address = 0x821EAAF4
+registers = ["r31"]
+
+# sub_821EA6E8, the camera update's entry (r3 the camera): the game's own eye and look-at back before it updates
+# them (mua_cam_tp_hold, the default: ours stay in the camera from the matrix until here)
+[[midasm_hook]]
+name = "mua_cam_enter"
+address = 0x821EA6E8
+registers = ["r3"]
+
+# sub_821EB3C0, the camera's reset (each level start)
+[[midasm_hook]]
+name = "mua_cam_reset"
+address = 0x821EB3C0
+registers = ["r3"]
+
+# startCutScene
+[[midasm_hook]]
+name = "mua_cam_cut_begin"
+address = 0x8221CA90
+registers = ["r3"]
+
+# cinematicStart
+[[midasm_hook]]
+name = "mua_cam_cut_begin"
+address = 0x822177E8
+registers = ["r3"]
+
+# endCutScene
+[[midasm_hook]]
+name = "mua_cam_cut_end"
+address = 0x822182D8
+registers = ["r3"]
+
+# cinematicEnd
+[[midasm_hook]]
+name = "mua_cam_cut_end"
+address = 0x822178C0
+registers = ["r3"]
+
+# cameraMove
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x8221E6F0
+registers = ["r3"]
+
+# cameraMoveRelative
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x8221B4F0
+registers = ["r3"]
+
+# cameraPan
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82217548
+registers = ["r3"]
+
+# cameraFocusToEntity
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82226AD0
+registers = ["r3"]
+
+# cameraFocusToEntityYaw
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82226C40
+registers = ["r3"]
+
+# cameraFocusToEntityYawAndOffset
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82217820
+registers = ["r3"]
+
+# cameraFollowMotionPath
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82226DB8
+registers = ["r3"]
+
+# cameraFollowMotionPathRelative
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82227A58
+registers = ["r3"]
+
+# cameraToEntityAngles
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x8221B9E0
+registers = ["r3"]
+
+# cameraToLocationAngles
+[[midasm_hook]]
+name = "mua_cam_script_begin"
+address = 0x82227B18
+registers = ["r3"]
+
+# cameraReset
+[[midasm_hook]]
+name = "mua_cam_script_end"
+address = 0x822176B0
+registers = ["r3"]
+
+# cameraResetOldSchool
+[[midasm_hook]]
+name = "mua_cam_script_end"
+address = 0x82217AD0
+registers = ["r3"]
